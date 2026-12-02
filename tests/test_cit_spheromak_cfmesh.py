@@ -21,9 +21,9 @@ def test_create_example_config(tmp_path: Path):
     create_example_config(config_path)
     config = SpheromakInsertionConfig.from_ini(config_path)
 
-    assert config.case_name == "spheromak_test"
-    assert config.center_radius_rsun == 10.0
-    assert config.radius_rsun == 5.0
+    assert config.case_name == "spheromak_2013"
+    assert config.center_radius_rsun == 2.5
+    assert config.radius_rsun == 0.5
     assert config.mass_density_kg_m3 is None
     assert config.temperature_k is None
 

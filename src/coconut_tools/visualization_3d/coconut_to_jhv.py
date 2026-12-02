@@ -57,8 +57,10 @@ import time
 from matplotlib import colormaps
 from matplotlib.colors import Normalize
 
+from coconut_tools.tools import units
 
-RSUN_M = 6.955e8
+
+RSUN_M = units.RSUN_M
 
 
 def radial_component(points, vectors):
@@ -93,24 +95,24 @@ def read_coconut_vtu(filename):
     # field-line geometry, but keeps B in physical units for consistency.
     if all(name in mesh.point_data for name in required):
         mesh.point_data["B"] = np.column_stack([
-            mesh.point_data["Bx"] * 2.2,
-            mesh.point_data["By"] * 2.2,
-            mesh.point_data["Bz"] * 2.2,
+            mesh.point_data["Bx"] * units.B_REF_GAUSS,
+            mesh.point_data["By"] * units.B_REF_GAUSS,
+            mesh.point_data["Bz"] * units.B_REF_GAUSS,
         ])
     elif all(name in mesh.cell_data for name in required):
         mesh.cell_data["B"] = np.column_stack([
-            mesh.cell_data["Bx"] * 2.2,
-            mesh.cell_data["By"] * 2.2,
-            mesh.cell_data["Bz"] * 2.2,
+            mesh.cell_data["Bx"] * units.B_REF_GAUSS,
+            mesh.cell_data["By"] * units.B_REF_GAUSS,
+            mesh.cell_data["Bz"] * units.B_REF_GAUSS,
         ])
         mesh = mesh.cell_data_to_point_data(pass_cell_data=True)
     else:
         raise ValueError("Magnetic-field components must all be point data or all be cell data.")
 
     magnetic_field_t = np.column_stack([
-        mesh.point_data["Bx"] * 2.2e-4,
-        mesh.point_data["By"] * 2.2e-4,
-        mesh.point_data["Bz"] * 2.2e-4,
+        mesh.point_data["Bx"] * units.B_REF,
+        mesh.point_data["By"] * units.B_REF,
+        mesh.point_data["Bz"] * units.B_REF,
     ])
     mesh.point_data["Br_raw"] = radial_component(mesh.points, magnetic_field_t) #Tesla, converted to Gauss in Br_raw for coloring
 
@@ -192,7 +194,7 @@ def read_coconut_cfmesh(filename):
     By = state_data[:, 5]
     Bz = state_data[:, 6]
 
-    mesh.cell_data["B"] = np.column_stack([Bx * 2.2e-4, By * 2.2e-4, Bz * 2.2e-4])
+    mesh.cell_data["B"] = np.column_stack([Bx, By, Bz]) * units.B_REF
     mesh = mesh.cell_data_to_point_data(pass_cell_data=True)
     mesh.point_data["Br_raw"] = radial_component(
         mesh.points, mesh.point_data["B"]

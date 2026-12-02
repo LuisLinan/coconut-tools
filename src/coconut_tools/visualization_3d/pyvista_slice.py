@@ -22,6 +22,7 @@ import os
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
 from coconut_tools.tools.logger_config import setup_logger
+from coconut_tools.tools import units
 
 logger = setup_logger(__name__)
 
@@ -96,18 +97,17 @@ def convert_units(mesh, verbose=True ):
         pv.DataSet: Updated mesh with new fields.
     """
     if verbose: logger.info('Converting to physical units...')
-    pts = mesh.points * 6.955e8  # Convert to meters
+    pts = mesh.points * units.RSUN_M  # Convert to meters
     mesh['x'], mesh['y'], mesh['z'] = pts[:,0], pts[:,1], pts[:,2] # m
-    mesh['rho_dim'] = mesh['rho'] * 1.67e-16 # g/cm3
-    mesh['prs_dim'] = mesh['p'] * 0.3851 # Ba = dyn/cm2
-    mesh['temp'] = 7.7e-9 * mesh['prs_dim'] / mesh['rho_dim'] # K
-    # T = mu*mp/kb * P / rho -> mu=0.64 hardcoded here !
-    
-    v = mesh['v'] * 480.24838  # km/s
+    mesh['rho_dim'] = mesh['rho'] * units.RHO_REF_CGS # g/cm3
+    mesh['prs_dim'] = mesh['p'] * units.P_REF_CGS # Ba = dyn/cm2
+    mesh['temp'] = units.coconut_temperature_code(mesh['rho'], mesh['p']) # K, COCONUT convention (mu = 1.27)
+
+    v = mesh['v'] * units.V_REF_KMS  # km/s
     mesh['vx_dim'], mesh['vy_dim'], mesh['vz_dim'] = v[:,0], v[:,1], v[:,2]
-    mesh['bx_dim'] = mesh['Bx'] * 2.2 # G
-    mesh['by_dim'] = mesh['By'] * 2.2 # G
-    mesh['bz_dim'] = mesh['Bz'] * 2.2 # G
+    mesh['bx_dim'] = mesh['Bx'] * units.B_REF_GAUSS # G
+    mesh['by_dim'] = mesh['By'] * units.B_REF_GAUSS # G
+    mesh['bz_dim'] = mesh['Bz'] * units.B_REF_GAUSS # G
 
 
     return mesh

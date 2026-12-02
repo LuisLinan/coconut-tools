@@ -31,6 +31,7 @@ import natsort
 import pyvista as pv
 from vtk.util.numpy_support import vtk_to_numpy
 from coconut_tools.tools.logger_config import setup_logger
+from coconut_tools.tools import units
 import errno
 from datetime import datetime
 from coconut_tools.toheliosphere.read_dat_files import read_data as read_dat
@@ -94,15 +95,15 @@ def create_hdf_from_vtu(
             for i, file_path in enumerate(vtu_files):
                 mesh = pv.read(file_path)
                 try:
-                    bx = mesh.get_array('Bx')[idx] * 2.2e5
-                    by = mesh.get_array('By')[idx] * 2.2e5
-                    bz = mesh.get_array('Bz')[idx] * 2.2e5
-                    vx = mesh.get_array('v')[idx, 0] * 480.24838
-                    vy = mesh.get_array('v')[idx, 1] * 480.24838
-                    vz = mesh.get_array('v')[idx, 2] * 480.24838
-                    density = mesh.get_array('rho')[idx] * 1.67e-16
-                    pressure = mesh.get_array('p')[idx]
-                    temp = pressure * 1.27 * 1.67e-24 / (2.0 * density * 1.3807e-16)
+                    bx = mesh.get_array('Bx')[idx] * units.B_REF * 1e9    # [nT]
+                    by = mesh.get_array('By')[idx] * units.B_REF * 1e9    # [nT]
+                    bz = mesh.get_array('Bz')[idx] * units.B_REF * 1e9    # [nT]
+                    vx = mesh.get_array('v')[idx, 0] * units.V_REF_KMS    # [km/s]
+                    vy = mesh.get_array('v')[idx, 1] * units.V_REF_KMS    # [km/s]
+                    vz = mesh.get_array('v')[idx, 2] * units.V_REF_KMS    # [km/s]
+                    density = mesh.get_array('rho')[idx] * units.RHO_REF_CGS  # [g/cm^3]
+                    temp = units.coconut_temperature_code(
+                        mesh.get_array('rho')[idx], mesh.get_array('p')[idx])  # [K]
 
                     Bx.append(bx)
                     By.append(by)
@@ -213,15 +214,12 @@ def read_cfmesh(input_cfmesh: Union[str, os.PathLike]) -> Tuple[np.ndarray, ...]
     initial_data = np.loadtxt(lines[bd:bf], dtype=float)
 
     # Convert and scale physical quantities
-    Bx = initial_data[:, 4] * 2.2e-4
-    By = initial_data[:, 5] * 2.2e-4
-    Bz = initial_data[:, 6] * 2.2e-4
-    rho = initial_data[:, 0] * 1.67e-13 / 1.67e-27
-    Vx = initial_data[:, 1] * 480248.0
-    Vy = initial_data[:, 2] * 480248.0
-    Vz = initial_data[:, 3] * 480248.0
-    Pressure = initial_data[:, 7] * 0.03851
-    Temperature = Pressure / (rho * 2 * 1.38e-23)
+    state = units.coconut_state_to_si(initial_data)   # see coconut_tools.tools.units
+    Bx, By, Bz = state["B"].T                          # [T]
+    rho = state["rho"] / units.PROTON_MASS             # n' = rho/mp [m^-3]
+    Vx, Vy, Vz = state["V"].T                          # [m/s]
+    Pressure = state["P"]                              # [Pa]
+    Temperature = state["T"]                           # [K], COCONUT convention (mu = 1.27)
 
     return (
         cell_center_x, cell_center_y, cell_center_z,

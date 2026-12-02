@@ -179,15 +179,17 @@ def process_config(
 
 if __name__ == "__main__":
 
-    base_output_dir = r"C:\Users\luisl\Desktop\testmagnetogram\test"
-    label = "sph_filtering_jose_gon"
+    base_output_dir = r"C:\Users\luisl\Desktop\test_martina\test"
+    label = "hmi_lmax40"
     output_dir = os.path.join(base_output_dir, label)
     figure_output_dir = os.path.join(base_output_dir, "images")
 
     config = {
-        "date": "2026-08-13T03:00:00",
+        "date": "2025-10-09T18:19:52",
+        "cadence_hours": 1,
+        "total_hours": 88,  # Exclusive end; includes 2025-10-13T09:19:52.
         "custom_magnetogram": None,
-        "lmax": 20,
+        "lmax": 40,
         "amp": 1,
         "write_map": False,
         "show_map": True,
@@ -195,14 +197,14 @@ if __name__ == "__main__":
         "alpha": 3 * 10 ** (-6),
         "carrington": True,
         "rotate_to_stonyhurst": False,
-        "interpolation": False,
+        "interpolation": True,
         "interpolation_order": 2,
-        "resize": True,
+        "resize": False,
         "gaussian_filtering": False,
         "template_size": 55,
         "flux_correct": False,
         "flux_correction_method": "surface_mean",
-        "map_type": "gong_mrzqs",
+        "map_type": "hmi_hourly",
         "output_dir": output_dir,
         "download_dir": output_dir,
         "output_path_fig": os.path.join(figure_output_dir, f"{label}.png"),

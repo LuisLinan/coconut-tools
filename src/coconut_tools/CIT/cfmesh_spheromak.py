@@ -11,24 +11,22 @@ import re
 import numpy as np
 import pyvista as pv
 from pyevtk.hl import gridToVTK
-from scipy.constants import astronomical_unit
 from scipy.spatial import cKDTree
 from vtk import VTK_WEDGE
 
 from coconut_tools.CIT.spheromak_model import LocalLFFSpheromak, LocalSpheromakParameters
 from coconut_tools.tools.logger_config import setup_logger
+from coconut_tools.tools import units
 
 logger = setup_logger(__name__)
 
-SOLAR_RADIUS_M = astronomical_unit / 215.0
-PROTON_MASS_KG = 1.67e-27
-BOLTZMANN_SI = 1.380649e-23
-NUMBER_DENSITY_FACTOR = 2.0
+# Units and conventions: see coconut_tools.tools.units
+SOLAR_RADIUS_M = units.RSUN_EUHFORIA_M
 
-DENSITY_CODE_TO_KG_M3 = 1.67e-13
-VELOCITY_CODE_TO_M_S = 480248.0
-MAGNETIC_CODE_TO_T = 2.2e-4
-PRESSURE_CODE_TO_PA = 0.03851
+DENSITY_CODE_TO_KG_M3 = units.RHO_REF
+VELOCITY_CODE_TO_M_S = units.V_REF
+MAGNETIC_CODE_TO_T = units.B_REF
+PRESSURE_CODE_TO_PA = units.P_REF
 
 STATE_VALUE_COUNT = 9
 STATE_FLOAT_FORMAT = "{:.16e}"
@@ -465,15 +463,18 @@ def _print_injected_spheromak_characteristics(
         "#        [deg HEEQ] [deg HEEQ] [RSun]  [km/s]  [kg/m^3]  [K]      "
         "[+- 1]     [deg]      [Wb]"
     )
-    euhforia_number_density = target_density_kg_m3 / 1.27
+    # EUHFORIA convention: keep rho and P, hence T_EUHFORIA = T_COCONUT / 1.27
+    # (see coconut_tools.tools.units).
+    euhforia_mass_density = target_density_kg_m3
+    euhforia_temperature = units.coconut_to_euhforia_temperature(target_temperature_k)
     
     print(
         f"{config.lat_deg:7.2f}  "
         f"{config.lon_deg:8.2f}  "
         f"{config.radius_rsun:6.3f}  "
         f"{config.speed_km_s:6.1f}  "
-        f"{euhforia_number_density:.3e}  "
-        f"{target_temperature_k:.3e}  "
+        f"{euhforia_mass_density:.3e}  "
+        f"{euhforia_temperature:.3e}  "
         f"{config.helicity_sign:9d}  "
         f"{config.tilt_deg:10.2f}  "
         f"{config.toroidal_flux_wb:.3e}"
@@ -633,8 +634,7 @@ def mass_density_and_temperature_to_pressure(
     Returns:
         Pressure in Pascal.
     """
-    number_density = mass_density_kg_m3 / PROTON_MASS_KG
-    return number_density * NUMBER_DENSITY_FACTOR * BOLTZMANN_SI * temperature_k / 1.27
+    return units.coconut_pressure(mass_density_kg_m3, temperature_k)
 
 
 def code_pressure_and_density_to_temperature(
@@ -650,11 +650,8 @@ def code_pressure_and_density_to_temperature(
     Returns:
         Temperature in Kelvin.
     """
-    mass_density = density_code * DENSITY_CODE_TO_KG_M3
-    number_density = mass_density / PROTON_MASS_KG
-    pressure_pa = pressure_code * PRESSURE_CODE_TO_PA
-    denominator = np.maximum(number_density * NUMBER_DENSITY_FACTOR * BOLTZMANN_SI, 1.0e-30)
-    return 1.27 * pressure_pa / denominator
+    mass_density = np.maximum(density_code * units.RHO_REF, 1.0e-30)
+    return units.coconut_temperature(mass_density, pressure_code * units.P_REF)
 
 
 def write_modified_cfmesh(

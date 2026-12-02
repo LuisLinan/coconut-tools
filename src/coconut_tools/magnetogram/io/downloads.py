@@ -748,39 +748,76 @@ def download_interpolation_magnetograms(
     map_type: str,
     output_dir: str,
     drms_email: str | None = None,
+    max_fallbacks: int = 24,
 ) -> tuple[list[str], InterpolationSelection]:
-    """Download the four magnetograms needed for temporal interpolation."""
+    """Download the four magnetograms needed for temporal interpolation.
+
+    Unavailable maps are skipped and the stencil is rebuilt from neighbouring
+    records, at most ``max_fallbacks`` times (0 disables the fallback).
+    """
     map_type = normalize_map_type(map_type)
     if is_gong_diachronic_map_type(map_type):
         raise ValueError("Temporal interpolation is not supported for GONG diachronic maps.")
-    candidates = list_remote_candidates(date, map_type)
-    selection = select_interpolation_stencil(candidates, date)
-    stencil = [
-        selection.before_previous,
-        selection.before,
-        selection.after,
-        selection.after_next,
-    ]
-    if map_type == "HMI_hourly":
-        if drms_email:
-            local_files = [
-                download_hmi_hourly_magnetogram(
+    candidates = unique_sorted_candidates(list_remote_candidates(date, map_type))
+
+    def _download(candidate: MagnetogramCandidate) -> str:
+        if map_type == "HMI_hourly":
+            if drms_email:
+                return download_hmi_hourly_magnetogram(
                     candidate,
                     output_dir,
                     drms_email=drms_email,
                 )[0]
-                for candidate in stencil
-            ]
-        else:
-            local_files = [
-                download_hmi_hourly_magnetogram(candidate, output_dir)[0]
-                for candidate in stencil
-            ]
-    else:
-        local_files = [
-            download_candidate(candidate, output_dir)
-            for candidate in stencil
+            return download_hmi_hourly_magnetogram(candidate, output_dir)[0]
+        return download_candidate(candidate, output_dir)
+
+    # If a map cannot be retrieved (e.g. an NRT JSOC segment that is offline),
+    # drop it from the candidate list and rebuild the stencil from neighbours.
+    failures: list[str] = []
+    while True:
+        try:
+            selection = select_interpolation_stencil(candidates, date)
+        except RuntimeError as exc:
+            if not failures:
+                raise
+            raise RuntimeError(
+                f"{exc} Unavailable maps skipped: {', '.join(failures)}."
+            ) from exc
+        stencil = [
+            selection.before_previous,
+            selection.before,
+            selection.after,
+            selection.after_next,
         ]
+        local_files = []
+        failed_candidate = None
+        for candidate in stencil:
+            try:
+                local_files.append(_download(candidate))
+            except (RuntimeError, OSError, ValueError) as exc:
+                logger.warning(
+                    "Could not retrieve %s (%s); falling back to a neighbouring map.",
+                    candidate.name,
+                    exc,
+                )
+                failed_candidate = candidate
+                break
+        if failed_candidate is None:
+            break
+        failures.append(failed_candidate.name)
+        if len(failures) > max_fallbacks:
+            raise RuntimeError(
+                f"Too many unavailable magnetograms around {date} "
+                f"(max_fallbacks={max_fallbacks}): {', '.join(failures)}."
+            )
+        candidates = [item for item in candidates if item is not failed_candidate]
+
+    if failures:
+        logger.warning(
+            "Interpolation stencil rebuilt after skipping %s: %s",
+            ", ".join(failures),
+            ", ".join(candidate.name for candidate in stencil),
+        )
     return local_files, selection
 
 

@@ -18,6 +18,7 @@ from scipy.interpolate import RBFInterpolator
 
 from coconut_tools.toheliosphere.create_dat import readstruct
 from coconut_tools.tools.logger_config import setup_logger
+from coconut_tools.tools import units
 
 logger = setup_logger(__name__)
 
@@ -52,15 +53,12 @@ def _read_cfmesh_quantities(input_cfmesh: str) -> Dict[str, np.ndarray]:
     initial = np.loadtxt(lines[bd:bf], dtype=np.float64)
 
     # Physical quantities (same conversion as create_boundary_fromcfmesh)
-    rho = initial[:, 0] * 1.67e-13 / 1.67e-27  # m^-3
-    vx = initial[:, 1] * 480248.0              # m/s
-    vy = initial[:, 2] * 480248.0              # m/s
-    vz = initial[:, 3] * 480248.0              # m/s
-    bx = initial[:, 4] * 2.2e-4                # T
-    by = initial[:, 5] * 2.2e-4                # T
-    bz = initial[:, 6] * 2.2e-4                # T
-    pressure = initial[:, 7] * 0.03851         # Pa
-    temperature = pressure / rho / 2 / 1.38e-23  # K (mu=0.5 hardcoded)
+    state = units.coconut_state_to_si(initial)  # see coconut_tools.tools.units
+    rho = state["rho"] / units.PROTON_MASS      # n' = rho/mp [m^-3]
+    vx, vy, vz = state["V"].T                   # m/s
+    bx, by, bz = state["B"].T                   # T
+    pressure = state["P"]                       # Pa
+    temperature = state["T"]                    # K (COCONUT convention mu = 1.27)
 
     x, y, z = centers.T
     r = np.sqrt(x**2 + y**2 + z**2)

@@ -27,6 +27,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import AutoMinorLocator
 from coconut_tools.tools.logger_config import setup_logger
+from coconut_tools.tools import units
 from pathlib import Path
 
 logger = setup_logger(__name__)
@@ -190,8 +191,7 @@ def Surface_2D_onetime(
         plot_order = ["number_density", "temperature", "Br", "Bclt", "Blon", "Vr", "Vclt", "Vlon"]
 
     if showP:
-        kB = 1.38e-23
-        pressure = (density.T * temp.T) * kB
+        pressure = units.euhforia_pressure(density.T, temp.T)  # P = n kB T (EUHFORIA convention)
         vars_to_plot["pressure"] = (pressure, cm.cm.haline, "Pressure [Pa]")
 
     tit = r"Magnetic and thermodynamic quantities from COCONUT"
@@ -323,8 +323,7 @@ def Surface_2D_onetime_file_axes(
         plot_order = ["number_density", "temperature", "Br", "Bclt", "Blon", "Vr", "Vclt", "Vlon"]
 
     if showP:
-        kB = 1.38e-23
-        pressure = (density.T * temp.T) * kB
+        pressure = units.euhforia_pressure(density.T, temp.T)  # P = n kB T (EUHFORIA convention)
         vars_to_plot["pressure"] = (pressure, cm.cm.haline, "Pressure [Pa]")
 
     title = r"Magnetic and thermodynamic quantities from COCONUT"

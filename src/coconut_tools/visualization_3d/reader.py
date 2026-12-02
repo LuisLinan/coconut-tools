@@ -24,6 +24,7 @@ from coconut_tools.toheliosphere.create_dat import (readstruct,create_boundary_f
 from coconut_tools.toheliosphere.read_dat_files import read_data
 from coconut_tools.plot.plot import Surface_2D_onetime
 from coconut_tools.tools.logger_config import setup_logger
+from coconut_tools.tools import units
 from coconut_tools.visualization_3d.pyvista_slice import (
     read_mesh,
     convert_units,
@@ -34,10 +35,8 @@ from coconut_tools.visualization_3d.pyvista_slice import (
 logger = setup_logger(__name__)
 
 # Physical constants
-KB_SI = 1.380649e-23    # Boltzmann constant [J/K]
-MP_SI = 1.6726219e-27  # Proton mass [kg]
-MU_MEAN = 0.6           # Mean molecular weight (≈ fully ionized coronal plasma)
-MU0_SI = 4.*np.pi*1.e-7 # Perméabilité du vide
+KB_SI = units.KB             # Boltzmann constant [J/K]
+MU0_SI = units.MU0           # Vacuum permeability [H/m]
 Rsun = 6.9599e8
 
 def remove_invalid_cells(mesh, field, eps=1.e-30):
@@ -981,7 +980,7 @@ def _outer_bc_check_from_cfmesh(
     # Read with coconut-tools helper
     date, r_arr, clt, lon, vr, vlon, vclt, density, br, bclt, blon, temp = read_data(str(dat_path), reduced=False, extended=True)
     
-    n = density.T # m-3 -> mu*n here
+    n = density.T # m-3, total particle density (EUHFORIA convention)
     T   = temp.T # K
     Br   = br.T # T
     Bclt = bclt.T # T
@@ -993,11 +992,12 @@ def _outer_bc_check_from_cfmesh(
     Vmag = np.sqrt(Vr**2 + Vclt**2 + Vlon**2) # T
     
     # Gas pressure from ideal gas law
-    p = n * KB_SI * T # Pa -> mu*n here, p may be underestimated
+    p = units.euhforia_pressure(n, T)        # Pa (= P COCONUT)
+    rho = units.euhforia_mass_density(n)     # kg/m^3 (= rho COCONUT)
     
     # Sound speed and Alfvén speed in cgs
-    cs = np.sqrt(gamma * KB_SI * T / MU_MEAN /MP_SI ) #m/s #careful here as T here consider
-    vA = Bmag / np.sqrt(MU0_SI * MP_SI * n) #m/s -> MU_MEAN * MP_SI * n = rho [kg/m^3] #again n=mu*n with here (see create_dat.py) so no need for MU_MEAN
+    cs = np.sqrt(gamma * p / rho)            # m/s
+    vA = Bmag / np.sqrt(MU0_SI * rho)        # m/s
     
     eps = 1e-30
     M  = Vmag / np.maximum(cs/1000., eps)                      # sonic Mach

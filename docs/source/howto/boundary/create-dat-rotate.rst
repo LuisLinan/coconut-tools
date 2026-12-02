@@ -128,6 +128,34 @@ This ensures that longitude values remain in ``[0, 2π)`` and the data arrays ar
 
 ---
 
+Carrington CFmesh → HEEQ directly
+---------------------------------
+
+When the COCONUT run was driven by a boundary in **Carrington longitude**
+(magnetogram pipeline with ``carrington=True`` and ``rotate_to_stonyhurst=False``),
+the CFmesh frame no longer depends on the magnetogram file. The angle is then
+only ``L0``, the Carrington longitude of the Earth central meridian at the
+CFmesh time, exactly as in the magnetogram pipeline:
+
+.. code-block:: python
+
+   from coconut_tools.toheliosphere.create_dat import (
+       compute_carrington_to_heeq_angle, create_boundary_fromcfmesh,
+   )
+
+   angle = compute_carrington_to_heeq_angle(time)   # lon_heeq = lon_car - angle
+   create_boundary_fromcfmesh(cfmesh, time, 21.5, 180, 360, 0.01,
+                              "boundary_heeq.dat", full_output=True,
+                              rotation_angle_deg=angle)
+
+The CFmesh is sampled at ``lon_heeq + angle``, so the file is written on the
+standard HEEQ grid with a single interpolation (no ``rotation`` step). The result
+is the same as ``create_boundary_fromcfmesh`` with ``rotation_angle_deg=0`` on the
+equivalent Stonyhurst CFmesh. Use ``compute_rotation_angle`` + ``rotation`` only
+for CFmesh files that are in the native frame of the magnetogram file.
+
+---
+
 Batch workflow example
 ----------------------
 
@@ -136,7 +164,7 @@ In practice you often want to process a **whole sequence of CFmesh snapshots** t
 .. code-block:: python
 
    import os, glob
-   from datetime import datetime, timedelta
+   from datetime import datetime, timedelta, timezone
    from coconut_tools.toheliosphere.create_dat import create_boundary_fromcfmesh, rotation
    from coconut_tools.tools.rotation_angle import compute_rotation_angle
 
@@ -155,7 +183,7 @@ In practice you often want to process a **whole sequence of CFmesh snapshots** t
        date_dt = datetime.strptime(first_time, "%Y-%m-%dT%H:%M:%S")
        date_i = date_dt + timedelta(hours=1 * i * 0.2488 * 0.402)  # adapt cadence
        time_iso = date_i.strftime("%Y-%m-%dT%H:%M:%S")
-       timestamp_i = str(int(date_i.timestamp()))
+       timestamp_i = str(int(date_i.replace(tzinfo=timezone.utc).timestamp()))  # date is UTC
 
        tmp_dat = f"dat/solar_wind_boundary_{timestamp_i}_tmp.dat"
        out_dat = f"dat/solar_wind_boundary_{timestamp_i}.dat"

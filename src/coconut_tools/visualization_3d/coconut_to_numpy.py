@@ -49,6 +49,7 @@ import pyvista as pv
 from scipy.stats import binned_statistic_dd
 import matplotlib.pyplot as plt
 from coconut_tools.toheliosphere.create_dat import readstruct
+from coconut_tools.tools import units
 
 logger = logging.getLogger(__name__)
 
@@ -358,16 +359,13 @@ def cfmesh_to_binned_spherical_grid(
     bf = comment[-nend][0]
     Init = np.loadtxt(lines[bd:bf], dtype=np.float64)
     
-    rho0 = Init[:, 0] * 1.67e-13 # rho # / 1.67e-27 # n'=rho/mp=mu*n
-    Vx0  = Init[:, 1] * 480248.0 # [m/s]
-    Vy0  = Init[:, 2] * 480248.0 # [m/s]
-    Vz0  = Init[:, 3] * 480248.0 # [m/s]
-    Bx   = Init[:, 4] * 2.2e-4 # [T]
-    By   = Init[:, 5] * 2.2e-4 # [T]
-    Bz   = Init[:, 6] * 2.2e-4 # [T]
-    Pressure = Init[:, 7] * 0.03851 # Pa
-    temp = Pressure / rho0 / 2.0 / 1.38e-23 * 1.67e-27 # temp with mu=0.5 hardcoded # if * 1.67e-27 removed, P*mu/n'/kb = T [K] with mu=0.5 already hardcoded here !!!
-    phi_div = Init[:, 8] * 480248.0 * 2.2e-4 # divergence cleaning variable phi ; vRef*bRef
+    state = units.coconut_state_to_si(Init)   # see coconut_tools.tools.units
+    rho0 = state["rho"]                       # [kg/m^3]
+    Vx0, Vy0, Vz0 = state["V"].T              # [m/s]
+    Bx, By, Bz = state["B"].T                 # [T]
+    Pressure = state["P"]                     # [Pa]
+    temp = state["T"]                         # [K], COCONUT convention (mu = 1.27)
+    phi_div = state["phi"]                    # divergence cleaning variable phi [V/m]
 
     # If extra fields in CFmesh
     ncols = Init.shape[1]
@@ -1117,16 +1115,13 @@ def read_cfmesh_cells(
     ncols = Init.shape[1]
 
     # Scalars (same scaling as your reader.py)
-    rho = Init[:, 0] * 1.67e-13 / 1.67e-27      # n'=rho/mp=mu*n [m^-3]
-    Vx  = Init[:, 1] * 480248.0                 # [m/s]
-    Vy  = Init[:, 2] * 480248.0
-    Vz  = Init[:, 3] * 480248.0
-    Bx  = Init[:, 4] * 2.2e-4                   # [T]
-    By  = Init[:, 5] * 2.2e-4
-    Bz  = Init[:, 6] * 2.2e-4
-    p   = Init[:, 7] * 0.03851                  # [Pa]
-    T   = p / rho / 2.0 / 1.38e-23              # [K] (mu=0.5 hardcoded)
-    phi_div = Init[:, 8] * 480248.0 * 2.2e-4        # [V/m] 
+    state = units.coconut_state_to_si(Init)     # see coconut_tools.tools.units
+    rho = state["rho"] / units.PROTON_MASS      # n' = rho/mp [m^-3]
+    Vx, Vy, Vz = state["V"].T                   # [m/s]
+    Bx, By, Bz = state["B"].T                   # [T]
+    p   = state["P"]                            # [Pa]
+    T   = state["T"]                            # [K] (COCONUT convention mu = 1.27)
+    phi_div = state["phi"]                      # [V/m]
 
     # Correct spherical projections (consistent with x^2+y^2 = r_xy^2)
     r_xy = np.hypot(x, y)

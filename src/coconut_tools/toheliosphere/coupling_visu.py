@@ -11,6 +11,7 @@ from glob import glob
 from datetime import datetime
 import cv2
 from coconut_tools.tools.color import citrus, citrus_low
+from coconut_tools.tools import units
 
 
 def get_sorted_datetimes(folder_path):
@@ -151,8 +152,8 @@ def slice2D(filevtu, filevts, dsvdirectory, target_date, outputdir, idx, ecart, 
 
         n = mesh_vts.cell_data['n']
 
-        # cm-3 to m-3
-        rho = n * 1e6
+        # cm-3 to m-3 (EUHFORIA total particle density)
+        n_si = n * 1e6
 
         # P  ( Pa ? )
         P = mesh_vts.cell_data['P']
@@ -160,8 +161,8 @@ def slice2D(filevtu, filevts, dsvdirectory, target_date, outputdir, idx, ecart, 
         vmin = 5.3e4
         vmax = 3.7e6
 
-        # T = P/(nkb)
-        mesh_vts.cell_data['T'] = 1.27 * P / (rho * 1.38e-23)
+        # EUHFORIA T = P/(n kB), shown in the COCONUT convention (x 1.27)
+        mesh_vts.cell_data['T'] = units.euhforia_to_coconut_temperature(P / (n_si * units.KB))
     elif variable == 'Bclt':
         mesh.point_data['Bclt'] = mesh.point_data['Btheta'] * 1e5 
     elif variable == 'Blon':

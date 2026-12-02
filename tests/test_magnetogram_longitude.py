@@ -1,6 +1,7 @@
 """Physical longitude, resampling, and integral invariance contracts."""
 
 from datetime import datetime
+import dataclasses
 import importlib
 
 import numpy as np
@@ -10,7 +11,7 @@ from astropy.io import fits
 from coconut_tools.magnetogram.core.coordinates import build_theta_phi, spherical_pixel_areas
 from coconut_tools.magnetogram.io import readers
 from coconut_tools.magnetogram.io.writers import write_bc_file
-from coconut_tools.magnetogram.processing import longitude
+from coconut_tools.magnetogram.processing import longitude, pipeline
 from coconut_tools.magnetogram.processing.flux_balance import correct_net_flux
 from coconut_tools.magnetogram.processing.spherical_harmonics import project_and_reconstruct
 
@@ -30,7 +31,9 @@ def write_physical_map(path, product, start=180.3, frame='CRLN-CAR'):
         data = np.stack([data, data + 1000])
     hdu = fits.PrimaryHDU(data)
     for key, value in dict(CTYPE1=frame, CUNIT1='deg', CRPIX1=1.,
-                           CRVAL1=-start if product in ('HMI_SYNC', 'HMI_hourly') else (native[-1] if hmi else start),
+                           # JSOC synoptic products (dynamic frames and CR charts) encode
+                           # decreasing Carrington time CT = -L (mod 360).
+                           CRVAL1=-start if hmi else start,
                            CDELT1=-step if hmi else step,
                            CTYPE2='HGLT-CAR', CUNIT2='deg', CRPIX2=1.,
                            CRVAL2=-75., CDELT2=30., LNGTYPE=0).items():
@@ -42,7 +45,6 @@ def write_physical_map(path, product, start=180.3, frame='CRLN-CAR'):
 @pytest.mark.parametrize('product', PRODUCTS)
 @pytest.mark.parametrize('resize', [False, True])
 def test_physical_reader_centers_and_field_are_resampled_together(tmp_path, monkeypatch, product, resize):
-    from skimage.transform import resize as resample
     path = tmp_path / 'map.fits'
     raw, native = write_physical_map(path, product)
     monkeypatch.setattr(readers, 'RESIZED_MAGNETOGRAM_SHAPE', (12, 24))
@@ -51,7 +53,11 @@ def test_physical_reader_centers_and_field_are_resampled_together(tmp_path, monk
     expected = raw[::-1, order]
     centers = native[order] % 360
     if resize:
-        expected = resample(expected, (12, 24), preserve_range=True, mode='edge', clip=False, anti_aliasing=True)
+        # Conservative remap (flux-preserving overlap average): halving the
+        # pixel size splits every native cell into two identical cells.
+        # Rows are constant along each column, so any colatitude weights
+        # leave the values unchanged.
+        expected = np.repeat(np.repeat(expected, 2, axis=0), 2, axis=1)
         centers = centers[0] - 15 + (np.arange(24) + .5) * 15
         order = np.argsort(centers % 360)
         centers = centers[order] % 360
@@ -169,6 +175,10 @@ def test_dynamic_hmi_carrington_time_labels_each_native_column(tmp_path, product
     np.testing.assert_allclose(np.degrees(phi[0]), expected[order], atol=2e-10, rtol=0)
 
 
+STEP_NAMES = {'sph_filtering': 'SPH_STEP', 'gaussian_smoothing': 'GAUSSIAN_STEP',
+              'NLD_implicit_method': 'NLD_STEP', 'Yaroslavsky_filter': 'YAROSLAVSKY_STEP'}
+
+
 @pytest.mark.parametrize('module_name', ['sph_filtering', 'gaussian_smoothing', 'NLD_implicit_method', 'Yaroslavsky_filter'])
 @pytest.mark.parametrize('resize', [False, True])
 def test_all_filters_stonyhurst_ignores_carrington_flag(tmp_path, monkeypatch, module_name, resize):
@@ -180,15 +190,19 @@ def test_all_filters_stonyhurst_ignores_carrington_flag(tmp_path, monkeypatch, m
     captured = []
     def capture(name, br, theta, phi, radius):
         captured.append((br.copy(), phi.copy()))
-    monkeypatch.setattr(module, 'write_bc_file', capture)
-    if module_name == 'sph_filtering':
-        monkeypatch.setattr(module, 'project_and_reconstruct', lambda br,*args:(br,None))
-    else:
-        fn = 'filter_radial_field_weighted' if module_name == 'Yaroslavsky_filter' else 'filter_radial_field'
-        monkeypatch.setattr(module, fn, lambda br,*args,**kwargs:(br, None) if module_name == 'NLD_implicit_method' else br)
+    # Since the pipeline refactor, every filter module delegates to
+    # processing.pipeline, which writes the .dat file, and passes its own
+    # FilterStep: replace the filter by the identity and capture the output.
+    monkeypatch.setattr(pipeline, 'write_bc_file', capture)
+    step_name = STEP_NAMES[module_name]
+    identity = dataclasses.replace(getattr(module, step_name),
+                                   apply=lambda br, theta, phi, settings: (br, {}),
+                                   log_final=None)
+    monkeypatch.setattr(module, step_name, identity)
     for flag in (False, True):
         module.process_magnetogram_date(dict(custom_magnetogram=str(path), carrington=flag,
             rotate_to_stonyhurst=True, resize=resize, show_map=False, write_map=True,
             output_dir=str(tmp_path), interpolation=False), datetime(2026,1,1))
+    assert len(captured) == 2
     for a,b in zip(*captured):
         np.testing.assert_array_equal(a,b)

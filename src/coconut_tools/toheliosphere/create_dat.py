@@ -18,13 +18,17 @@ import glob
 import os
 import errno
 import math
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import List, Tuple
 
 import numpy as np
 from scipy.interpolate import RBFInterpolator
-from coconut_tools.tools.rotation_angle import compute_rotation_angle
+from coconut_tools.tools.rotation_angle import (
+    compute_carrington_central_meridian,
+    compute_rotation_angle,
+)
 from coconut_tools.tools.logger_config import setup_logger
+from coconut_tools.tools import units
 
 logger = setup_logger(__name__)
 
@@ -40,10 +44,34 @@ def rsun_to_m(x: float) -> float:
     Returns:
         float: Distance in meters.
     """
-    AU = 149597870700.0
-    RSUN_PER_AU = 215.0
-    return x * AU / RSUN_PER_AU
+    return x * units.RSUN_EUHFORIA_M
 
+
+
+def compute_carrington_to_heeq_angle(date: str | datetime) -> float:
+    """Return the Carrington -> HEEQ (Stonyhurst) rotation angle of a CFmesh.
+
+    This is the angle used for any COCONUT CFmesh whose longitude is the
+    Carrington longitude, i.e. a run driven by a boundary written with
+    ``carrington=True`` and ``rotate_to_stonyhurst=False``. It is the same
+    angle as the magnetogram pipeline
+    (``apply_configured_longitude_rotation``): the Carrington longitude ``L0``
+    of the Earth-viewed central meridian at ``date``, so that
+
+        lon_heeq = lon_carrington - angle   (mod 360)
+
+    Unlike ``compute_rotation_angle``, it does not depend on the native
+    longitude origin of a magnetogram file (GONG ``start_lon``, ADAPT 413...),
+    because a Carrington CFmesh no longer carries that origin.
+
+    Args:
+        date: Time of the CFmesh (UTC), ISO string or datetime. Use the
+            effective magnetogram time for a steady-state run.
+
+    Returns:
+        float: Angle in degrees, in [0, 360).
+    """
+    return compute_carrington_central_meridian(date)
 
 
 def readstruct(lines: List[str]) -> Tuple[int, int, int, int, int, int, List[Tuple[int, str]]]:
@@ -89,18 +117,31 @@ def extract_number(file_name: str) -> int:
     match = re.search(r'corona-iter_(\d+)\.CFmesh$', file_name)
     return int(match.group(1)) if match else 0
 
-def create_boundary_fromcfmesh(inputfile: str, time: str, rad_out: float, nb_th: int, nb_phi: int, eps: float, output_dat: str, full_output: bool = True) -> None:
+def create_boundary_fromcfmesh(inputfile: str, time: str, rad_out: float, nb_th: int, nb_phi: int, eps: float, output_dat: str, full_output: bool = True, rotation_angle_deg: float = 0.0) -> None:
     """Creates a boundary file by interpolating CFmesh volume data onto a spherical grid.
+
+    The output longitude grid is always ``LON = linspace(eps, 2*pi - eps)``.
+    With ``rotation_angle_deg = alpha``, output longitude ``LON`` samples the
+    CFmesh at longitude ``LON + alpha``: the file is written in the frame
+    ``lon_out = lon_cfmesh - alpha``. For a Carrington CFmesh, pass
+    ``alpha = compute_carrington_to_heeq_angle(time)`` to write it directly in
+    HEEQ; the result is then the same as for the equivalent Stonyhurst CFmesh
+    processed with ``alpha = 0`` (same output grid, no extra resampling).
+    Spherical components (r, colatitude, longitude) are unchanged by this
+    rotation about the solar axis.
 
     Args:
         inputfile (str): Path to the input CFmesh file.
         time (str): Timestamp string in ISO format.
-        rad_out (float): Target radius for the boundary. ; (m, 0.1 AU by default)
+        rad_out (float): Target radius for the boundary, in solar radii (21.5 = 0.1 AU).
         nb_th (int): Number of colatitude grid points.
         nb_phi (int): Number of longitude grid points.
         eps (float): Small angle offset to avoid poles.
         output_dat (str): Output file path.
         full_output (bool): Whether to include all variables or a reduced subset.
+        rotation_angle_deg (float): Angle alpha in degrees such that
+            lon_out = lon_cfmesh - alpha (same convention as
+            ``compute_rotation_angle`` and ``rotation``). 0 keeps the CFmesh frame.
     """
     if not os.path.isfile(inputfile):
         raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), inputfile)
@@ -124,9 +165,12 @@ def create_boundary_fromcfmesh(inputfile: str, time: str, rad_out: float, nb_th:
     LON = np.linspace(eps, 2.0 * np.pi - eps, nb_phi)
     lat, lon = np.meshgrid(LAT, LON, indexing='ij')
 
+    # Output longitude LON samples the CFmesh at LON + alpha.
+    lon_cfmesh = lon + np.radians(rotation_angle_deg)
+
     r_def = rad_out
-    x_sph = r_def * np.sin(lat) * np.cos(lon)
-    y_sph = r_def * np.sin(lat) * np.sin(lon)
+    x_sph = r_def * np.sin(lat) * np.cos(lon_cfmesh)
+    y_sph = r_def * np.sin(lat) * np.sin(lon_cfmesh)
     z_sph = r_def * np.cos(lat)
 
     grid = np.column_stack((x_sph.flatten(), y_sph.flatten(), z_sph.flatten()))
@@ -135,15 +179,12 @@ def create_boundary_fromcfmesh(inputfile: str, time: str, rad_out: float, nb_th:
     bf = comment[-nend][0]
     Initialdata = np.loadtxt(lines[bd:bf], dtype=np.float64)
 
-    rho0 = Initialdata[mask, 0] * 1.67e-13 / 1.67e-27 # n'=rho/mp=mu*n
-    Vx0 = Initialdata[mask, 1] * 480248.0 #m/s
-    Vy0 = Initialdata[mask, 2] * 480248.0 #m/s
-    Vz0 = Initialdata[mask, 3] * 480248.0 #m/s
-    Bx = Initialdata[mask, 4] * 2.2e-4 #T
-    By = Initialdata[mask, 5] * 2.2e-4 #T
-    Bz = Initialdata[mask, 6] * 2.2e-4 #T
-    Pressure = Initialdata[mask, 7] * 0.03851 # Pa
-    temp = Pressure * 1.27 / rho0 / 2 / 1.38e-23 # P*mu/n'/kb = T [K] with mu=0.5 already hardcoded here !!!
+    # --- COCONUT physical quantities (SI), see coconut_tools.tools.units ---
+    state = units.coconut_state_to_si(Initialdata[mask])
+    rho_mass = state["rho"]                  # [kg/m^3]
+    Vx0, Vy0, Vz0 = state["V"].T             # [m/s]
+    Bx, By, Bz = state["B"].T                # [T]
+    Pressure = state["P"]                    # [Pa]
     
     x, y, z = centers[mask].T
     rho = np.hypot(x, y)
@@ -160,12 +201,15 @@ def create_boundary_fromcfmesh(inputfile: str, time: str, rad_out: float, nb_th:
     blon = (-y * Bx + x * By) / rho_safe
 
 
+    # --- Conversion to EUHFORIA convention (rho = 0.5 * mp * n, P = n * kB * T) ---
+    # rho and P are preserved exactly, hence T_EUHFORIA = T_COCONUT / 1.27
+    # (see coconut_tools.tools.units for the conventions).
     interp_fields = {
         'vr': vr,
         'vp': vlon,
         'vt': vclt,
-        'number_density': 2 * rho0 / 1.27,
-        'temperature': temp,
+        'number_density': units.euhforia_number_density(rho_mass),     # [m^-3]
+        'temperature': units.euhforia_temperature(rho_mass, Pressure),  # [K]
         'Br': br,
         'Bp': blon,
         'Bt': bclt
@@ -195,8 +239,10 @@ def create_boundary_fromcfmesh(inputfile: str, time: str, rad_out: float, nb_th:
                 '\n'.join(f'{interpolated[key][j, k]:.19e}' for j in range(nb_th))
                 for k in range(nb_phi)) + '\n')
 
-def rotation(input_dat: str, output_dat: str, angle_degrees: float, full_output: bool = True, rad_out: float=21.5) -> None:
+def rotation(input_dat: str, output_dat: str, angle_degrees: float, full_output: bool = True) -> None:
     """Rotates the longitude data in a boundary file and adjusts selected fields accordingly.
+
+    The sphere radius is copied unchanged from the input file.
 
     Args:
         input_dat (str): Path to the input data file.
@@ -208,6 +254,7 @@ def rotation(input_dat: str, output_dat: str, angle_degrees: float, full_output:
         lines = f.read().splitlines()
 
     date = lines[1]
+    radius = lines[lines.index('Radius of sphere:') + 1]  # [m], kept from input file
     clt_start = lines.index('Colatitude grid points:')
     lon_start = lines.index('Longitude grid points:')
 
@@ -231,7 +278,7 @@ def rotation(input_dat: str, output_dat: str, angle_degrees: float, full_output:
     data_arrays = {key: shift_data(key) for key in keys}
 
     with open(output_dat, 'w') as fp:
-        fp.write(f"Time:\n{date}\nRadius of sphere:\n{str(rsun_to_m(rad_out))}\n")
+        fp.write(f"Time:\n{date}\nRadius of sphere:\n{radius}\n")
         fp.write(f"Number of colatitude grid points:\n{len(clt)}\nColatitude grid points:\n")
         np.savetxt(fp, clt)
         fp.write(f"Number of longitude grid points:\n{len(lon)}\nLongitude grid points:\n")
@@ -272,7 +319,7 @@ if __name__ == "__main__":
         date_dt = datetime.strptime(first_time, '%Y-%m-%dT%H:%M:%S')
         date_i = date_dt + timedelta(hours=20 * i * 0.005 * 0.402)
         #date_i = date_dt + timedelta(seconds=i*145)
-        timestamp_i = str(int(date_i.timestamp()))
+        timestamp_i = str(int(date_i.replace(tzinfo=timezone.utc).timestamp()))  # date is UTC
 
         output_dat_temp = f'C:/Users/luisl/Desktop/testmagnetogram/boundary/full_mhd_hmi/dat/solar_wind_boundary_{timestamp_i}_temps.dat'
         output_dat = f'C:/Users/luisl/Desktop/testmagnetogram/boundary/full_mhd_hmi/dat/solar_wind_boundary_{timestamp_i}.dat'
@@ -293,7 +340,7 @@ if __name__ == "__main__":
     logger.info(f"Processing file : {files}")
     date_dt = datetime.strptime(first_time, '%Y-%m-%dT%H:%M:%S')
     
-    timestamp_i = str(int(date_dt.timestamp()))
+    timestamp_i = str(int(date_dt.replace(tzinfo=timezone.utc).timestamp()))  # date is UTC
 
     output_dat_temp = f'C:/Users/luisl/Desktop/testmagnetogram/boundary/fix/full_mhd_gong/dat/solar_wind_boundary_{timestamp_i}.dat'
     output_dat = f'C:/Users/luisl/Desktop/testmagnetogram/boundary/fix/full_mhd_gong/dat/solar_wind_boundary_{timestamp_i}.dat'
@@ -304,8 +351,11 @@ if __name__ == "__main__":
     #rotation(output_dat_temp, output_dat, angle, full_output=full_output)
     #os.remove(output_dat_temp)
 
-
-
+    """
+    angle = compute_carrington_to_heeq_angle(time)
+    create_boundary_fromcfmesh(cfmesh_car, time, 21.5, 180, 360, 0.01, out, full_output=True,
+                           rotation_angle_deg=angle)
+    """
 
 
 

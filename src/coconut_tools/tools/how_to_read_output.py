@@ -14,6 +14,7 @@ import pandas as pd
 import pyvista as pyv
 
 from coconut_tools.tools.logger_config import setup_logger
+from coconut_tools.tools import units
 
 logger = setup_logger(__name__)
 
@@ -105,11 +106,12 @@ def read_cfmesh_file(input_cfmesh: str) -> dict:
 
     # Physical quantities
     r = np.linalg.norm(cell_centers, axis=1)
-    rho = Initialdata[:, 0] * 1.67e-13 / 1.67e-27 # n'=rho/mp=mu*n
-    V = Initialdata[:, 1:4] * 480248.0 #m/s
-    B = Initialdata[:, 4:7] * 2.2e-4 #T
-    P = Initialdata[:, 7] * 0.03851 # Pa
-    T = P / rho / 2 / (1.38e-23) 
+    state = units.coconut_state_to_si(Initialdata)   # see coconut_tools.tools.units
+    rho = state["rho"] / units.PROTON_MASS   # n' = rho/mp [m^-3]
+    V = state["V"]                           # [m/s]
+    B = state["B"]                           # [T]
+    P = state["P"]                           # [Pa]
+    T = state["T"]                           # [K], COCONUT convention (mu = 1.27)
 
     return {
         'connectivity': connectivity,
@@ -146,16 +148,11 @@ def read_vtu_to_spherical_vectors(input_vtu: str) -> dict:
 
     Notes:
         Normalization constants (if needed):
-            vrkms = vr * 480248.0         # from code units to km/s
-            vpkms = vlon * 480248.0       # from code units to km/s
-            vtkms = vclt * 480248.0       # from code units to km/s
-
-            brt   = br * 2.2e-4            # from code units to Tesla
-            blont = blon * 2.2e-4          # from code units to Tesla
-            bclt  = bclt * 2.2e-4          # from code units to Tesla
-
-            tk    = p / rho * 1.7756e7     # from code units to Kelvin
-            nsi   = rho * 1.0e14           # from code units to m3
+            (see coconut_tools.tools.units)
+            vr_si  = vr * units.V_REF                         # [m/s]
+            br_si  = br * units.B_REF                         # [T]
+            tk     = units.coconut_temperature_code(rho, p)   # [K], COCONUT convention
+            rho_si = rho * units.RHO_REF                      # [kg/m^3]
     """
 
     logger.info(f"Loading file {input_vtu}")
