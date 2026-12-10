@@ -87,6 +87,14 @@ class FilterStep:
             filtered field. False when ``apply`` already does it.
         log_final: Optional ``(final_field, Theta, Phi) -> None`` diagnostic
             called on the final (scaled) field.
+        write: Optional ``(output_name, final_field, Theta, Phi, r_st,
+            settings, extra_metadata) -> None`` writer of the boundary file.
+            None writes ``final_field`` on the magnetogram grid with
+            ``write_bc_file``. Used by filters whose final field is not on
+            that grid (grid-scaled surface diffusion writes mesh nodes).
+        plot: Optional ``(Br, final_field, Theta, Phi, map_type, visu_type,
+            figure_path, figure_date, settings, extra_metadata) -> None``
+            figure. None draws the standard ``plot_maps`` figure.
     """
 
     resolve_settings: Callable[[dict[str, Any]], Any]
@@ -94,6 +102,8 @@ class FilterStep:
     configurable_flux_stage: bool = True
     scale_output: bool = True
     log_final: Callable[[np.ndarray, np.ndarray, np.ndarray], None] | None = log_boundary_flux
+    write: Callable[..., None] | None = None
+    plot: Callable[..., None] | None = None
 
 
 def run_magnetogram_pipeline(
@@ -288,7 +298,10 @@ def run_magnetogram_pipeline(
         step.log_final(Br_filtered, Theta, Phi)
 
     if write_map:
-        write_bc_file(output_name, Br_filtered, Theta[:, 0], Phi[0, :], r_st)
+        if step.write is None:
+            write_bc_file(output_name, Br_filtered, Theta[:, 0], Phi[0, :], r_st)
+        else:
+            step.write(output_name, Br_filtered, Theta, Phi, r_st, settings, extra_metadata)
 
     if show_map:
         figure_path = resolve_figure_path(
@@ -298,16 +311,30 @@ def run_magnetogram_pipeline(
             effective_date,
             use_unique_name=unique_names,
         )
-        plot_maps(
-            Br,
-            Br_filtered,
-            Theta[:, 0],
-            Phi[0, :],
-            map_type,
-            visu_type,
-            output_path=figure_path,
-            date=figure_date,
-        )
+        if step.plot is None:
+            plot_maps(
+                Br,
+                Br_filtered,
+                Theta[:, 0],
+                Phi[0, :],
+                map_type,
+                visu_type,
+                output_path=figure_path,
+                date=figure_date,
+            )
+        else:
+            step.plot(
+                Br,
+                Br_filtered,
+                Theta,
+                Phi,
+                map_type,
+                visu_type,
+                figure_path,
+                figure_date,
+                settings,
+                extra_metadata,
+            )
     else:
         figure_path = None
 

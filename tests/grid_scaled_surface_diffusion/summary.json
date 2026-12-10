@@ -1,0 +1,83 @@
+{
+ "cr": 2219,
+ "mesh": "C:\\Users\\luisl\\Documents\\Travail\\COCONUT\\Meshes\\BCindependent6.CFmesh",
+ "trs": "Inlet",
+ "cli_seconds": 11.5,
+ "cli_summary": [
+  "magnetogram C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_bigdata_cache\\grid_scaled_surface_diffusion\\hmi.Synoptic_Mr_polfil.2219.fits (1440 x 3600 pixels)",
+  "mesh C:\\Users\\luisl\\Documents\\Travail\\COCONUT\\Meshes\\BCindependent6.CFmesh, TRS Inlet: 20480 faces, 10242 nodes, radius 0.999999959 to 1.000000048, sum of face areas / 4 pi 0.99970",
+  "node spacing sqrt(A_node): min 1.450, median 2.024, max 2.202 deg; H = sqrt(4 pi / N_nodes) = 2.007 deg",
+  "nu = 0.5 (H^2 + H^2), H = 2.007 deg (mesh): nu = 1.2269e-03; Y_lm damped by exp(-nu l(l+1)), 1/e at l = 28.1",
+  "processing grid 0.5 deg, factor 0.5",
+  "raw map: peak |Br| 788.00 G, unsigned flux 2.7166e+23 Mx, net flux 7.2676e+20 Mx (net/unsigned 2.68e-03)",
+  "remapped: peak |Br| 375.68 G, unsigned flux 2.2496e+23 Mx, net flux 7.2676e+20 Mx (net/unsigned 3.23e-03)",
+  "processed: peak |Br| 18.60 G, unsigned flux 6.7442e+22 Mx, net flux -1.0747e+07 Mx (net/unsigned -1.59e-16)",
+  "mesh faces (mean of the node values): peak |Br| 17.35 G, unsigned flux 6.6427e+22 Mx, net flux 4.7089e+18 Mx (net/unsigned 7.09e-05)",
+  "nodes: peak |Br| 18.43 G = 8.3775 code units",
+  "wrote C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\map_hmi_polfil_cr2219_gsd.dat (10242 points, Br in code units of 2.2 G)"
+ ],
+ "max_abs_diff_dat_vs_recomputed_code_units": 0.0,
+ "zoom_center_lon_lat_deg": [
+  316.25,
+  12.25
+ ],
+ "variants": [
+  {
+   "label": "factor 0.125 (mesh H)",
+   "nu": 0.0003067362481536607,
+   "l_1_over_e": 56.59973602648601,
+   "peak_G": 31.53801396476969,
+   "unsigned_flux_Mx": 8.613854801210878e+22,
+   "net_flux_Mx": -10746925.349636171,
+   "seconds": 7.1
+  },
+  {
+   "label": "factor 0.25 (mesh H)",
+   "nu": 0.0006134724963073214,
+   "l_1_over_e": 39.877158482825315,
+   "peak_G": 24.693149107690495,
+   "unsigned_flux_Mx": 7.568425212014167e+22,
+   "net_flux_Mx": -2149385.069927234,
+   "seconds": 6.7
+  },
+  {
+   "label": "factor 0.5 (mesh H, default)",
+   "nu": 0.0012269449926146428,
+   "l_1_over_e": 28.05315155238728,
+   "peak_G": 18.60443832233351,
+   "unsigned_flux_Mx": 6.7441991285896276e+22,
+   "net_flux_Mx": -10746925.349636171,
+   "seconds": 6.4
+  },
+  {
+   "label": "factor 1.0 (mesh H)",
+   "nu": 0.0024538899852292856,
+   "l_1_over_e": 19.69322242206028,
+   "peak_G": 13.020245497187771,
+   "unsigned_flux_Mx": 6.119237414795527e+22,
+   "net_flux_Mx": 10746925.349636171,
+   "seconds": 6.3
+  },
+  {
+   "label": "--grid-nu, factor 0.5, res 0.5 deg",
+   "nu": null,
+   "l_1_over_e": null,
+   "peak_G": 94.44388553925516,
+   "unsigned_flux_Mx": 1.2227255445911028e+23,
+   "net_flux_Mx": -4298770.139854468,
+   "seconds": 6.6
+  },
+  {
+   "label": "--grid-nu, factor 0.5, res 1 deg",
+   "nu": null,
+   "l_1_over_e": null,
+   "peak_G": 31.89790290103832,
+   "unsigned_flux_Mx": 8.756908897313497e+22,
+   "net_flux_Mx": 1.1164284979257896e+17,
+   "seconds": 1.2
+  }
+ ],
+ "raw_unsigned_flux_Mx": 2.7166040312070862e+23,
+ "remapped_unsigned_flux_Mx": 2.2496139675708983e+23,
+ "mesh_H_deg": 2.0069436496499997
+}

@@ -135,6 +135,20 @@ def _plot_magnetogram_axis(
     return artist, "Sine Latitude"
 
 
+def _plot_axes(theta, phi):
+    """Latitude and longitude in degrees; a longitude seam is unwrapped."""
+    theta = np.asarray(theta, dtype=float)
+    phi = np.asarray(phi, dtype=float)
+    latitude = 90.0 - 180.0 * theta / np.pi
+    longitude = 180.0 * phi / np.pi
+    if np.any(np.diff(longitude) < 0.0):
+        # Keep the physical residual while displaying a continuous seam.
+        longitude = np.degrees(np.unwrap(phi))
+        if longitude[0] > 180.0:
+            longitude = longitude - 360.0
+    return latitude, longitude
+
+
 def plot_maps(
     Br,
     Br_mode,
@@ -144,8 +158,15 @@ def plot_maps(
     visu_type,
     output_path="output_map.png",
     date: str | datetime | None = None,
+    theta_mode=None,
+    phi_mode=None,
 ):
-    """Save a two-panel diagnostic figure for input and processed Br maps."""
+    """Save a two-panel diagnostic figure for input and processed Br maps.
+
+    ``theta_mode`` and ``phi_mode`` give the grid of ``Br_mode`` when the
+    filter returns the processed map on its own grid (grid-scaled surface
+    diffusion); by default ``Br_mode`` uses ``theta`` and ``phi``.
+    """
     logger.info("Plotting maps")
     output_dir = os.path.dirname(output_path)
     if output_dir:
@@ -156,13 +177,14 @@ def plot_maps(
         date_label = parse_iso_datetime(date).strftime("%Y-%m-%d %H:%M:%S")
         fig.suptitle(f"{map_type} magnetogram - {date_label} UTC", fontsize=14)
 
-    latitude = 90.0 - 180.0 * theta / np.pi
-    longitude = 180.0 * phi / np.pi
-    if np.any(np.diff(longitude) < 0.0):
-        # Keep the physical residual while displaying a continuous seam.
-        longitude = np.degrees(np.unwrap(phi))
-        if longitude[0] > 180.0:
-            longitude = longitude - 360.0
+    latitude, longitude = _plot_axes(theta, phi)
+    if theta_mode is None and phi_mode is None:
+        latitude_mode, longitude_mode = latitude, longitude
+    else:
+        latitude_mode, longitude_mode = _plot_axes(
+            theta if theta_mode is None else theta_mode,
+            phi if phi_mode is None else phi_mode,
+        )
     vmax1 = _symmetric_color_limit(Br)
     vmax2 = _symmetric_color_limit(Br_mode)
 
@@ -199,8 +221,8 @@ def plot_maps(
     im2, ylabel = _plot_magnetogram_axis(
         ax2,
         Br_mode,
-        longitude,
-        latitude,
+        longitude_mode,
+        latitude_mode,
         visu_type,
         vmax2,
     )

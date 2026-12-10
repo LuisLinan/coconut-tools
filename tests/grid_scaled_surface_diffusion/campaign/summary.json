@@ -1,0 +1,1367 @@
+{
+ "runs": [
+  {
+   "key": "types_HMI_polfil",
+   "map_type": "HMI_polfil",
+   "date": "2026-09-01T00:00:00",
+   "frame": "stonyhurst",
+   "custom": null,
+   "effective_date": "2026-09-01 00:00:00",
+   "rotation_angle": 330.42967218556765,
+   "local_file": "hmi.Synoptic_Mr_polfil.2315.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_HMI_polfil\\map_hmi_polfil_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_HMI_polfil\\types_HMI_polfil.png",
+   "seconds": 18.5,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 2132.1,
+      "unsigned_flux_Mx": 4.8452724650542356e+23,
+      "net_flux_Mx": -4.451526705335313e+21,
+      "net_over_unsigned": -0.009187360953261656
+     },
+     "remapped": {
+      "peak_G": 1686.3047467207386,
+      "unsigned_flux_Mx": 4.380799492350496e+23,
+      "net_flux_Mx": -4.46090093652706e+21,
+      "net_over_unsigned": -0.010182846634082279
+     },
+     "processed": {
+      "peak_G": 89.0501487057715,
+      "unsigned_flux_Mx": 2.4333139395139517e+23,
+      "net_flux_Mx": -22568543.234235957,
+      "net_over_unsigned": -9.274817715770768e-17
+     },
+     "mesh_faces": {
+      "peak_G": 78.7859069802498,
+      "unsigned_flux_Mx": 2.3892566283599132e+23,
+      "net_flux_Mx": 2.5068534594747335e+19,
+      "net_over_unsigned": 0.00010492190038185826
+     }
+    }
+   }
+  },
+  {
+   "key": "types_HMI_small",
+   "map_type": "HMI_small",
+   "date": "2026-09-01T00:00:00",
+   "frame": "stonyhurst",
+   "custom": null,
+   "effective_date": "2026-09-01 00:00:00",
+   "rotation_angle": 330.42967218556765,
+   "local_file": "hmi.Synoptic_Mr_small.2315.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_HMI_small\\map_hmi_small_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_HMI_small\\types_HMI_small.png",
+   "seconds": 14.4,
+   "raw_shape": [
+    360,
+    720
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 1829.589111328125,
+      "unsigned_flux_Mx": 4.728729914219575e+23,
+      "net_flux_Mx": -5.777414947187758e+21,
+      "net_over_unsigned": -0.012217688580214159
+     },
+     "remapped": {
+      "peak_G": 1571.5273064624184,
+      "unsigned_flux_Mx": 4.358270980479002e+23,
+      "net_flux_Mx": -5.811410916491262e+21,
+      "net_over_unsigned": -0.013334211990307565
+     },
+     "processed": {
+      "peak_G": 89.24006859730396,
+      "unsigned_flux_Mx": 2.4202697754246684e+23,
+      "net_flux_Mx": -5373462.6748180855,
+      "net_over_unsigned": -2.220191620529261e-17
+     },
+     "mesh_faces": {
+      "peak_G": 78.97706577586986,
+      "unsigned_flux_Mx": 2.3756271928579324e+23,
+      "net_flux_Mx": 2.3763663092727185e+19,
+      "net_over_unsigned": 0.00010003111247492907
+     }
+    }
+   }
+  },
+  {
+   "key": "types_HMI_hourly",
+   "map_type": "HMI_hourly",
+   "date": "2026-09-01T00:00:00",
+   "frame": "stonyhurst",
+   "custom": null,
+   "effective_date": "2026-09-01 00:24:00",
+   "rotation_angle": 330.209509354427,
+   "local_file": "hmi.synoptic_hourly_20260901_002400.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_HMI_hourly\\map_hmi_hourly_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_HMI_hourly\\types_HMI_hourly.png",
+   "seconds": 21.2,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 2181.26704464,
+      "unsigned_flux_Mx": 5.3269050016362e+23,
+      "net_flux_Mx": 1.8003669681696598e+20,
+      "net_over_unsigned": 0.0003379761733345466
+     },
+     "remapped": {
+      "peak_G": 1627.1856790906784,
+      "unsigned_flux_Mx": 4.715173786293524e+23,
+      "net_flux_Mx": 1.7095643114294752e+20,
+      "net_over_unsigned": 0.0003625665540470608
+     },
+     "processed": {
+      "peak_G": 68.5571949448657,
+      "unsigned_flux_Mx": 2.515426903610916e+23,
+      "net_flux_Mx": -34390161.11883575,
+      "net_over_unsigned": -1.3671699650452331e-16
+     },
+     "mesh_faces": {
+      "peak_G": 63.02340479821419,
+      "unsigned_flux_Mx": 2.4694857704753322e+23,
+      "net_flux_Mx": 2.9184562646370574e+19,
+      "net_over_unsigned": 0.00011818072813091393
+     }
+    }
+   }
+  },
+  {
+   "key": "types_GONG_mrzqs",
+   "map_type": "GONG_mrzqs",
+   "date": "2026-09-01T00:00:00",
+   "frame": "stonyhurst",
+   "custom": null,
+   "effective_date": "2026-09-01 00:00:00",
+   "rotation_angle": 330.42967218556765,
+   "local_file": [
+    "mrzqs260831t2214c2315_271.fits.gz",
+    "mrzqs260831t2314c2315_271.fits.gz",
+    "mrzqs260901t0014c2315_270.fits.gz",
+    "mrzqs260901t0114c2315_270.fits.gz"
+   ],
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_GONG_mrzqs\\map_gong_mrzqs_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_GONG_mrzqs\\types_GONG_mrzqs.png",
+   "seconds": 15.2,
+   "raw_shape": [
+    180,
+    360
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 542.0796508789062,
+      "unsigned_flux_Mx": 3.0146151476826412e+23,
+      "net_flux_Mx": 7.990378231476813e+21,
+      "net_over_unsigned": 0.02650546700005498
+     },
+     "remapped": {
+      "peak_G": 520.6340933338312,
+      "unsigned_flux_Mx": 2.981798779541645e+23,
+      "net_flux_Mx": 7.990378231476783e+21,
+      "net_over_unsigned": 0.026797174532028768
+     },
+     "processed": {
+      "peak_G": 53.11810260218143,
+      "unsigned_flux_Mx": 2.2051469338275058e+23,
+      "net_flux_Mx": 17732426.82689968,
+      "net_over_unsigned": 8.041381077550804e-17
+     },
+     "mesh_faces": {
+      "peak_G": 48.414765400293845,
+      "unsigned_flux_Mx": 2.1673968972653588e+23,
+      "net_flux_Mx": 2.457858979704381e+19,
+      "net_over_unsigned": 0.00011340142559055535
+     }
+    }
+   }
+  },
+  {
+   "key": "types_GONG_mrbqs",
+   "map_type": "GONG_mrbqs",
+   "date": "2026-09-01T00:00:00",
+   "frame": "stonyhurst",
+   "custom": null,
+   "effective_date": "2026-09-01 00:00:00",
+   "rotation_angle": 330.42967218556765,
+   "local_file": [
+    "mrbqs260831t2214c2315_271.fits.gz",
+    "mrbqs260831t2314c2315_271.fits.gz",
+    "mrbqs260901t0014c2315_270.fits.gz",
+    "mrbqs260901t0114c2315_270.fits.gz"
+   ],
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_GONG_mrbqs\\map_gong_mrbqs_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_GONG_mrbqs\\types_GONG_mrbqs.png",
+   "seconds": 15.0,
+   "raw_shape": [
+    180,
+    360
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 533.2537841796875,
+      "unsigned_flux_Mx": 3.0213977092939218e+23,
+      "net_flux_Mx": -2.2623593690116595e+21,
+      "net_over_unsigned": -0.007487790707104084
+     },
+     "remapped": {
+      "peak_G": 512.2144177222793,
+      "unsigned_flux_Mx": 2.9902031333206323e+23,
+      "net_flux_Mx": -2.2623593690116918e+21,
+      "net_over_unsigned": -0.007565905285168145
+     },
+     "processed": {
+      "peak_G": 55.65434852022246,
+      "unsigned_flux_Mx": 2.225342215702456e+23,
+      "net_flux_Mx": -5373462.6748180855,
+      "net_over_unsigned": -2.4146680168568533e-17
+     },
+     "mesh_faces": {
+      "peak_G": 50.747329379466294,
+      "unsigned_flux_Mx": 2.18772057523503e+23,
+      "net_flux_Mx": 2.6759899262137352e+19,
+      "net_over_unsigned": 0.00012231863413024078
+     }
+    }
+   }
+  },
+  {
+   "key": "types_ADAPT",
+   "map_type": "ADAPT",
+   "date": "2026-09-01T00:00:00",
+   "frame": "stonyhurst",
+   "custom": null,
+   "effective_date": "2026-09-01 00:00:00",
+   "rotation_angle": 330.42967218556765,
+   "local_file": [
+    "adapt40311_044012_202608312000_i00005600n1.fts.gz",
+    "adapt40311_044012_202608312200_i00005600n1.fts.gz",
+    "adapt40311_044012_202609010000_i00005600n1.fts.gz",
+    "adapt40311_044012_202609010200_i00005600n1.fts.gz"
+   ],
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_ADAPT\\map_adapt_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_ADAPT\\types_ADAPT.png",
+   "seconds": 18.5,
+   "raw_shape": [
+    180,
+    360
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 538.6499633789062,
+      "unsigned_flux_Mx": 5.228396372705437e+23,
+      "net_flux_Mx": -3.305428663952997e+20,
+      "net_over_unsigned": -0.0006322069767335947
+     },
+     "remapped": {
+      "peak_G": 538.6499633789062,
+      "unsigned_flux_Mx": 5.2173781761083474e+23,
+      "net_flux_Mx": -3.305428663952868e+20,
+      "net_over_unsigned": -0.0006335420880719813
+     },
+     "processed": {
+      "peak_G": 133.6888624460585,
+      "unsigned_flux_Mx": 4.171601363816525e+23,
+      "net_flux_Mx": -62332167.02788979,
+      "net_over_unsigned": -1.4942023839704371e-16
+     },
+     "mesh_faces": {
+      "peak_G": 126.38892580046898,
+      "unsigned_flux_Mx": 4.113557769818435e+23,
+      "net_flux_Mx": 5.874287798328903e+19,
+      "net_over_unsigned": 0.00014280309471837523
+     }
+    }
+   }
+  },
+  {
+   "key": "types_HMI_fdt",
+   "map_type": "HMI_fdt",
+   "date": "2026-09-01T00:00:00",
+   "frame": "stonyhurst",
+   "custom": null,
+   "effective_date": "2026-08-31 20:00:00",
+   "rotation_angle": 332.6313094123762,
+   "local_file": "adapt40i11_044012_202608312000_i00010000n1.fts.gz",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_HMI_fdt\\map_hmi_fdt_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_HMI_fdt\\types_HMI_fdt.png",
+   "seconds": 18.0,
+   "raw_shape": [
+    180,
+    360
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 535.7613525390625,
+      "unsigned_flux_Mx": 4.421042287948896e+23,
+      "net_flux_Mx": 3.12022273777177e+20,
+      "net_over_unsigned": 0.0007057663181094272
+     },
+     "remapped": {
+      "peak_G": 535.7613525390625,
+      "unsigned_flux_Mx": 4.392197770757159e+23,
+      "net_flux_Mx": 2.4437726784149537e+20,
+      "net_over_unsigned": 0.0005563894901739997
+     },
+     "processed": {
+      "peak_G": 106.82261720609348,
+      "unsigned_flux_Mx": 3.4289690973678955e+23,
+      "net_flux_Mx": -8597540.279708937,
+      "net_over_unsigned": -2.507325098470114e-17
+     },
+     "mesh_faces": {
+      "peak_G": 97.53862785273604,
+      "unsigned_flux_Mx": 3.3777640677999857e+23,
+      "net_flux_Mx": 2.9186658535468577e+19,
+      "net_over_unsigned": 8.640822138438611e-05
+     }
+    }
+   }
+  },
+  {
+   "key": "types_WSO",
+   "map_type": "WSO",
+   "date": "2019-07-02T12:00:00",
+   "frame": "stonyhurst",
+   "custom": null,
+   "effective_date": "2019-07-13 01:34:37.546499",
+   "rotation_angle": 179.99999996696442,
+   "local_file": "WSO.2219.txt",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_WSO\\map_wso_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\types_WSO\\types_WSO.png",
+   "seconds": 14.7,
+   "raw_shape": [
+    30,
+    73
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 5.73909895841984,
+      "unsigned_flux_Mx": 1.9761953453890184e+22,
+      "net_flux_Mx": 1.4136145184401772e+21,
+      "net_over_unsigned": 0.07153212468284122
+     },
+     "remapped": {
+      "peak_G": 5.739098958419841,
+      "unsigned_flux_Mx": 1.9726967272108743e+22,
+      "net_flux_Mx": 1.4136145184401782e+21,
+      "net_over_unsigned": 0.0716589883757164
+     },
+     "processed": {
+      "peak_G": 4.75608909627045,
+      "unsigned_flux_Mx": 1.8017214933061838e+22,
+      "net_flux_Mx": -1074692.534963617,
+      "net_over_unsigned": -5.964809427851923e-17
+     },
+     "mesh_faces": {
+      "peak_G": 4.662745747680835,
+      "unsigned_flux_Mx": 1.7914587493952096e+22,
+      "net_flux_Mx": -3.353539400307764e+17,
+      "net_over_unsigned": -1.871960156179933e-05
+     }
+    }
+   }
+  },
+  {
+   "key": "dates_2012-11-13_carrington",
+   "map_type": "HMI_polfil",
+   "date": "2012-11-13T12:00:00",
+   "frame": "carrington",
+   "custom": null,
+   "effective_date": "2012-11-13 12:00:00",
+   "rotation_angle": null,
+   "local_file": "hmi.Synoptic_Mr_polfil.2130.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2012-11-13_carrington\\map_hmi_polfil_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2012-11-13_carrington\\dates_2012-11-13_carrington.png",
+   "seconds": 17.9,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 2036.6000000000001,
+      "unsigned_flux_Mx": 5.1099862625574645e+23,
+      "net_flux_Mx": -2.17264173189855e+21,
+      "net_over_unsigned": -0.004251756502396503
+     },
+     "remapped": {
+      "peak_G": 1455.1503050974543,
+      "unsigned_flux_Mx": 4.630677355828343e+23,
+      "net_flux_Mx": -2.1726417322604107e+21,
+      "net_over_unsigned": -0.0046918443357446245
+     },
+     "processed": {
+      "peak_G": 82.56272844207804,
+      "unsigned_flux_Mx": 2.2655712891601282e+23,
+      "net_flux_Mx": 0.0,
+      "net_over_unsigned": 0.0
+     },
+     "mesh_faces": {
+      "peak_G": 75.9686526710954,
+      "unsigned_flux_Mx": 2.2096852802581445e+23,
+      "net_flux_Mx": -1.3659320691377375e+19,
+      "net_over_unsigned": -6.181568395016704e-05
+     }
+    }
+   }
+  },
+  {
+   "key": "dates_2012-11-13_stonyhurst",
+   "map_type": "HMI_polfil",
+   "date": "2012-11-13T12:00:00",
+   "frame": "stonyhurst",
+   "custom": null,
+   "effective_date": "2012-11-13 12:00:00",
+   "rotation_angle": 246.06017141283186,
+   "local_file": "hmi.Synoptic_Mr_polfil.2130.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2012-11-13_stonyhurst\\map_hmi_polfil_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2012-11-13_stonyhurst\\dates_2012-11-13_stonyhurst.png",
+   "seconds": 17.8,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 2036.6000000000001,
+      "unsigned_flux_Mx": 5.1099862625574645e+23,
+      "net_flux_Mx": -2.1726417318985531e+21,
+      "net_over_unsigned": -0.004251756502396509
+     },
+     "remapped": {
+      "peak_G": 1503.8147497192654,
+      "unsigned_flux_Mx": 4.6379002100837964e+23,
+      "net_flux_Mx": -2.172641732260619e+21,
+      "net_over_unsigned": -0.004684537471368674
+     },
+     "processed": {
+      "peak_G": 82.6903415651906,
+      "unsigned_flux_Mx": 2.26560833983903e+23,
+      "net_flux_Mx": -10746925.349636171,
+      "net_over_unsigned": -4.743505380281101e-17
+     },
+     "mesh_faces": {
+      "peak_G": 72.37860429209147,
+      "unsigned_flux_Mx": 2.209062494980141e+23,
+      "net_flux_Mx": -1.290172631664814e+19,
+      "net_over_unsigned": -5.840362753867733e-05
+     }
+    }
+   }
+  },
+  {
+   "key": "dates_2015-03-20_carrington",
+   "map_type": "HMI_polfil",
+   "date": "2015-03-20T12:00:00",
+   "frame": "carrington",
+   "custom": null,
+   "effective_date": "2015-03-20 12:00:00",
+   "rotation_angle": null,
+   "local_file": "hmi.Synoptic_Mr_polfil.2161.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2015-03-20_carrington\\map_hmi_polfil_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2015-03-20_carrington\\dates_2015-03-20_carrington.png",
+   "seconds": 17.6,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 2209.6,
+      "unsigned_flux_Mx": 5.1451182879567215e+23,
+      "net_flux_Mx": 6.100502063999348e+21,
+      "net_over_unsigned": 0.01185687426910847
+     },
+     "remapped": {
+      "peak_G": 1852.4349913566775,
+      "unsigned_flux_Mx": 4.6947914903557644e+23,
+      "net_flux_Mx": 6.100502063962605e+21,
+      "net_over_unsigned": 0.012994191704774343
+     },
+     "processed": {
+      "peak_G": 119.07327217511084,
+      "unsigned_flux_Mx": 2.7998083098343314e+23,
+      "net_flux_Mx": -49435856.60832639,
+      "net_over_unsigned": -1.7656871877507778e-16
+     },
+     "mesh_faces": {
+      "peak_G": 99.57085238558746,
+      "unsigned_flux_Mx": 2.7559103029258483e+23,
+      "net_flux_Mx": -5.775293388091435e+19,
+      "net_over_unsigned": -0.00020956028147795734
+     }
+    }
+   }
+  },
+  {
+   "key": "dates_2015-03-20_stonyhurst",
+   "map_type": "HMI_polfil",
+   "date": "2015-03-20T12:00:00",
+   "frame": "stonyhurst",
+   "custom": null,
+   "effective_date": "2015-03-20 12:00:00",
+   "rotation_angle": 97.97037696123809,
+   "local_file": "hmi.Synoptic_Mr_polfil.2161.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2015-03-20_stonyhurst\\map_hmi_polfil_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2015-03-20_stonyhurst\\dates_2015-03-20_stonyhurst.png",
+   "seconds": 17.3,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 2209.6,
+      "unsigned_flux_Mx": 5.1451182879567215e+23,
+      "net_flux_Mx": 6.100502063999344e+21,
+      "net_over_unsigned": 0.011856874269108465
+     },
+     "remapped": {
+      "peak_G": 1845.472509434077,
+      "unsigned_flux_Mx": 4.699452350965528e+23,
+      "net_flux_Mx": 6.100502063962532e+21,
+      "net_over_unsigned": 0.012981304220925128
+     },
+     "processed": {
+      "peak_G": 119.16621321851991,
+      "unsigned_flux_Mx": 2.7998330013671515e+23,
+      "net_flux_Mx": -25792620.83912681,
+      "net_over_unsigned": -9.212199737103012e-17
+     },
+     "mesh_faces": {
+      "peak_G": 101.56382268651764,
+      "unsigned_flux_Mx": 2.7542238813031022e+23,
+      "net_flux_Mx": 5.0441352195650716e+19,
+      "net_over_unsigned": 0.0001831418009918114
+     }
+    }
+   }
+  },
+  {
+   "key": "dates_2019-07-02_carrington",
+   "map_type": "HMI_polfil",
+   "date": "2019-07-02T12:00:00",
+   "frame": "carrington",
+   "custom": null,
+   "effective_date": "2019-07-02 12:00:00",
+   "rotation_angle": null,
+   "local_file": "hmi.Synoptic_Mr_polfil.2219.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2019-07-02_carrington\\map_hmi_polfil_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2019-07-02_carrington\\dates_2019-07-02_carrington.png",
+   "seconds": 16.9,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 788.0,
+      "unsigned_flux_Mx": 2.7166040312069147e+23,
+      "net_flux_Mx": 7.267598532548885e+20,
+      "net_over_unsigned": 0.002675251324470753
+     },
+     "remapped": {
+      "peak_G": 375.67773803692376,
+      "unsigned_flux_Mx": 2.2496139675708983e+23,
+      "net_flux_Mx": 7.267598530504487e+20,
+      "net_over_unsigned": 0.0032305980649435326
+     },
+     "processed": {
+      "peak_G": 18.60443832233351,
+      "unsigned_flux_Mx": 6.7441991285896276e+22,
+      "net_flux_Mx": -10746925.349636171,
+      "net_over_unsigned": -1.5935065297936434e-16
+     },
+     "mesh_faces": {
+      "peak_G": 17.348707840649503,
+      "unsigned_flux_Mx": 6.6426823117923875e+22,
+      "net_flux_Mx": 4.708902121804092e+18,
+      "net_over_unsigned": 7.088856429946436e-05
+     }
+    }
+   }
+  },
+  {
+   "key": "dates_2019-07-02_stonyhurst",
+   "map_type": "HMI_polfil",
+   "date": "2019-07-02T12:00:00",
+   "frame": "stonyhurst",
+   "custom": null,
+   "effective_date": "2019-07-02 12:00:00",
+   "rotation_angle": 319.83581907991265,
+   "local_file": "hmi.Synoptic_Mr_polfil.2219.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2019-07-02_stonyhurst\\map_hmi_polfil_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2019-07-02_stonyhurst\\dates_2019-07-02_stonyhurst.png",
+   "seconds": 17.0,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 788.0,
+      "unsigned_flux_Mx": 2.7166040312069147e+23,
+      "net_flux_Mx": 7.267598532548871e+20,
+      "net_over_unsigned": 0.0026752513244707476
+     },
+     "remapped": {
+      "peak_G": 302.5415143351123,
+      "unsigned_flux_Mx": 2.256672606088654e+23,
+      "net_flux_Mx": 7.334320999120829e+20,
+      "net_over_unsigned": 0.003250059835588175
+     },
+     "processed": {
+      "peak_G": 18.579508563665023,
+      "unsigned_flux_Mx": 6.740653912337092e+22,
+      "net_flux_Mx": 2149385.069927234,
+      "net_over_unsigned": 3.188689254603799e-17
+     },
+     "mesh_faces": {
+      "peak_G": 17.71865927492988,
+      "unsigned_flux_Mx": 6.638303099987001e+22,
+      "net_flux_Mx": 5.809566250124598e+18,
+      "net_over_unsigned": 8.751583292627861e-05
+     }
+    }
+   }
+  },
+  {
+   "key": "dates_2024-05-10_carrington",
+   "map_type": "HMI_polfil",
+   "date": "2024-05-10T12:00:00",
+   "frame": "carrington",
+   "custom": null,
+   "effective_date": "2024-05-10 12:00:00",
+   "rotation_angle": null,
+   "local_file": "hmi.Synoptic_Mr_polfil.2284.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2024-05-10_carrington\\map_hmi_polfil_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2024-05-10_carrington\\dates_2024-05-10_carrington.png",
+   "seconds": 16.4,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 2328.3,
+      "unsigned_flux_Mx": 7.559427252528938e+23,
+      "net_flux_Mx": -2.786919024322685e+21,
+      "net_over_unsigned": -0.0036866801296227126
+     },
+     "remapped": {
+      "peak_G": 1858.8668156774875,
+      "unsigned_flux_Mx": 7.061280212832635e+23,
+      "net_flux_Mx": -2.7869190243702323e+21,
+      "net_over_unsigned": -0.003946761692455565
+     },
+     "processed": {
+      "peak_G": 199.40618913592974,
+      "unsigned_flux_Mx": 3.9443348444257004e+23,
+      "net_flux_Mx": -2149385.069927234,
+      "net_over_unsigned": -5.449296661425273e-18
+     },
+     "mesh_faces": {
+      "peak_G": 184.59669688006443,
+      "unsigned_flux_Mx": 3.853533859970041e+23,
+      "net_flux_Mx": -2.7145438748605858e+19,
+      "net_over_unsigned": -7.044297451383209e-05
+     }
+    }
+   }
+  },
+  {
+   "key": "dates_2024-05-10_stonyhurst",
+   "map_type": "HMI_polfil",
+   "date": "2024-05-10T12:00:00",
+   "frame": "stonyhurst",
+   "custom": null,
+   "effective_date": "2024-05-10 12:00:00",
+   "rotation_angle": 306.97086254281794,
+   "local_file": "hmi.Synoptic_Mr_polfil.2284.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2024-05-10_stonyhurst\\map_hmi_polfil_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2024-05-10_stonyhurst\\dates_2024-05-10_stonyhurst.png",
+   "seconds": 16.7,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 2328.3,
+      "unsigned_flux_Mx": 7.559427252528938e+23,
+      "net_flux_Mx": -2.7869190243226946e+21,
+      "net_over_unsigned": -0.0036866801296227252
+     },
+     "remapped": {
+      "peak_G": 1843.2055454448832,
+      "unsigned_flux_Mx": 7.066147041726602e+23,
+      "net_flux_Mx": -2.7869190243700604e+21,
+      "net_over_unsigned": -0.0039440433491022865
+     },
+     "processed": {
+      "peak_G": 199.40403824782973,
+      "unsigned_flux_Mx": 3.9443709736475595e+23,
+      "net_flux_Mx": 4298770.139854468,
+      "net_over_unsigned": 1.0898493495096325e-17
+     },
+     "mesh_faces": {
+      "peak_G": 184.69669522564934,
+      "unsigned_flux_Mx": 3.8576476484527564e+23,
+      "net_flux_Mx": 5.564343787592408e+18,
+      "net_over_unsigned": 1.4424188766499142e-05
+     }
+    }
+   }
+  },
+  {
+   "key": "dates_2026-09-01_carrington",
+   "map_type": "HMI_polfil",
+   "date": "2026-09-01T00:00:00",
+   "frame": "carrington",
+   "custom": null,
+   "effective_date": "2026-09-01 00:00:00",
+   "rotation_angle": null,
+   "local_file": "hmi.Synoptic_Mr_polfil.2315.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2026-09-01_carrington\\map_hmi_polfil_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2026-09-01_carrington\\dates_2026-09-01_carrington.png",
+   "seconds": 16.9,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 2132.1,
+      "unsigned_flux_Mx": 4.8452724650542356e+23,
+      "net_flux_Mx": -4.451526705335313e+21,
+      "net_over_unsigned": -0.009187360953261656
+     },
+     "remapped": {
+      "peak_G": 1699.0605735823922,
+      "unsigned_flux_Mx": 4.376732449267275e+23,
+      "net_flux_Mx": -4.4515267054001387e+21,
+      "net_over_unsigned": -0.010170890629024824
+     },
+     "processed": {
+      "peak_G": 89.12004296943691,
+      "unsigned_flux_Mx": 2.433264854396157e+23,
+      "net_flux_Mx": 16120388.024454257,
+      "net_over_unsigned": 6.62500343738977e-17
+     },
+     "mesh_faces": {
+      "peak_G": 79.94846212009524,
+      "unsigned_flux_Mx": 2.3904692514029094e+23,
+      "net_flux_Mx": 6.518590156394765e+18,
+      "net_over_unsigned": 2.726908180295212e-05
+     }
+    }
+   }
+  },
+  {
+   "key": "dates_2026-09-01_stonyhurst",
+   "map_type": "HMI_polfil",
+   "date": "2026-09-01T00:00:00",
+   "frame": "stonyhurst",
+   "custom": null,
+   "effective_date": "2026-09-01 00:00:00",
+   "rotation_angle": 330.42967218556765,
+   "local_file": "hmi.Synoptic_Mr_polfil.2315.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2026-09-01_stonyhurst\\map_hmi_polfil_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\dates_2026-09-01_stonyhurst\\dates_2026-09-01_stonyhurst.png",
+   "seconds": 16.5,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 2132.1,
+      "unsigned_flux_Mx": 4.8452724650542356e+23,
+      "net_flux_Mx": -4.451526705335313e+21,
+      "net_over_unsigned": -0.009187360953261656
+     },
+     "remapped": {
+      "peak_G": 1686.3047467207386,
+      "unsigned_flux_Mx": 4.380799492350496e+23,
+      "net_flux_Mx": -4.46090093652706e+21,
+      "net_over_unsigned": -0.010182846634082279
+     },
+     "processed": {
+      "peak_G": 89.0501487057715,
+      "unsigned_flux_Mx": 2.4333139395139517e+23,
+      "net_flux_Mx": -22568543.234235957,
+      "net_over_unsigned": -9.274817715770768e-17
+     },
+     "mesh_faces": {
+      "peak_G": 78.7859069802498,
+      "unsigned_flux_Mx": 2.3892566283599132e+23,
+      "net_flux_Mx": 2.5068534594747335e+19,
+      "net_over_unsigned": 0.00010492190038185826
+     }
+    }
+   }
+  },
+  {
+   "key": "ai_2012-11-13_hmi",
+   "map_type": "HMI_polfil",
+   "date": "2012-11-13T12:04:00",
+   "frame": "carrington",
+   "custom": null,
+   "effective_date": "2012-11-13 12:04:00",
+   "rotation_angle": null,
+   "local_file": "hmi.Synoptic_Mr_polfil.2130.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\ai_2012-11-13_hmi\\map_hmi_polfil_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\ai_2012-11-13_hmi\\ai_2012-11-13_hmi.png",
+   "seconds": 16.7,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 2036.6000000000001,
+      "unsigned_flux_Mx": 5.1099862625574645e+23,
+      "net_flux_Mx": -2.17264173189855e+21,
+      "net_over_unsigned": -0.004251756502396503
+     },
+     "remapped": {
+      "peak_G": 1455.1503050974543,
+      "unsigned_flux_Mx": 4.630677355828343e+23,
+      "net_flux_Mx": -2.1726417322604107e+21,
+      "net_over_unsigned": -0.0046918443357446245
+     },
+     "processed": {
+      "peak_G": 82.56272844207804,
+      "unsigned_flux_Mx": 2.2655712891601282e+23,
+      "net_flux_Mx": 0.0,
+      "net_over_unsigned": 0.0
+     },
+     "mesh_faces": {
+      "peak_G": 75.9686526710954,
+      "unsigned_flux_Mx": 2.2096852802581445e+23,
+      "net_flux_Mx": -1.3659320691377375e+19,
+      "net_over_unsigned": -6.181568395016704e-05
+     }
+    }
+   }
+  },
+  {
+   "key": "ai_2012-11-13_ai",
+   "map_type": "custom",
+   "date": "2012-11-13T12:04:00",
+   "frame": "carrington",
+   "custom": "C:\\Users\\luisl\\Documents\\Travail\\COCONUT\\AI_magnetogram\\aisyn121113t1204c2130_186.fits",
+   "effective_date": "2012-11-13 12:04:00",
+   "rotation_angle": null,
+   "local_file": "aisyn121113t1204c2130_186.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\ai_2012-11-13_ai\\map_custom_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\ai_2012-11-13_ai\\ai_2012-11-13_ai.png",
+   "seconds": 13.1,
+   "raw_shape": [
+    180,
+    360
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 582.8046875,
+      "unsigned_flux_Mx": 3.345019183777389e+23,
+      "net_flux_Mx": 3.8866509126736654e+21,
+      "net_over_unsigned": 0.011619218602760401
+     },
+     "remapped": {
+      "peak_G": 582.8046875,
+      "unsigned_flux_Mx": 3.322537969555205e+23,
+      "net_flux_Mx": 3.886650912673675e+21,
+      "net_over_unsigned": 0.011697837461264553
+     },
+     "processed": {
+      "peak_G": 116.32758389694844,
+      "unsigned_flux_Mx": 2.311208721533993e+23,
+      "net_flux_Mx": 12896310.419563405,
+      "net_over_unsigned": 5.579898647580336e-17
+     },
+     "mesh_faces": {
+      "peak_G": 104.92534399617386,
+      "unsigned_flux_Mx": 2.2633990218988413e+23,
+      "net_flux_Mx": -4.16546082145915e+19,
+      "net_over_unsigned": -0.00018403563760333364
+     }
+    }
+   }
+  },
+  {
+   "key": "ai_2015-03-20_hmi",
+   "map_type": "HMI_polfil",
+   "date": "2015-03-20T11:54:00",
+   "frame": "carrington",
+   "custom": null,
+   "effective_date": "2015-03-20 11:54:00",
+   "rotation_angle": null,
+   "local_file": "hmi.Synoptic_Mr_polfil.2161.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\ai_2015-03-20_hmi\\map_hmi_polfil_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\ai_2015-03-20_hmi\\ai_2015-03-20_hmi.png",
+   "seconds": 16.6,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 2209.6,
+      "unsigned_flux_Mx": 5.1451182879567215e+23,
+      "net_flux_Mx": 6.100502063999348e+21,
+      "net_over_unsigned": 0.01185687426910847
+     },
+     "remapped": {
+      "peak_G": 1852.4349913566775,
+      "unsigned_flux_Mx": 4.6947914903557644e+23,
+      "net_flux_Mx": 6.100502063962605e+21,
+      "net_over_unsigned": 0.012994191704774343
+     },
+     "processed": {
+      "peak_G": 119.07327217511084,
+      "unsigned_flux_Mx": 2.7998083098343314e+23,
+      "net_flux_Mx": -49435856.60832639,
+      "net_over_unsigned": -1.7656871877507778e-16
+     },
+     "mesh_faces": {
+      "peak_G": 99.57085238558746,
+      "unsigned_flux_Mx": 2.7559103029258483e+23,
+      "net_flux_Mx": -5.775293388091435e+19,
+      "net_over_unsigned": -0.00020956028147795734
+     }
+    }
+   }
+  },
+  {
+   "key": "ai_2015-03-20_ai",
+   "map_type": "custom",
+   "date": "2015-03-20T11:54:00",
+   "frame": "carrington",
+   "custom": "C:\\Users\\luisl\\Documents\\Travail\\COCONUT\\AI_magnetogram\\aisyn150320t1154c2161_038.fits",
+   "effective_date": "2015-03-20 11:54:00",
+   "rotation_angle": null,
+   "local_file": "aisyn150320t1154c2161_038.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\ai_2015-03-20_ai\\map_custom_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\ai_2015-03-20_ai\\ai_2015-03-20_ai.png",
+   "seconds": 13.0,
+   "raw_shape": [
+    180,
+    360
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 438.8504638671875,
+      "unsigned_flux_Mx": 3.579002264532312e+23,
+      "net_flux_Mx": -1.1259053900350752e+22,
+      "net_over_unsigned": -0.0314586386600737
+     },
+     "remapped": {
+      "peak_G": 381.90489637720185,
+      "unsigned_flux_Mx": 3.565189830217903e+23,
+      "net_flux_Mx": -1.1259053900350783e+22,
+      "net_over_unsigned": -0.03158051726985498
+     },
+     "processed": {
+      "peak_G": 91.53690444024618,
+      "unsigned_flux_Mx": 2.8623302099818046e+23,
+      "net_flux_Mx": 21493850.699272342,
+      "net_over_unsigned": 7.509214214459546e-17
+     },
+     "mesh_faces": {
+      "peak_G": 86.77181326704594,
+      "unsigned_flux_Mx": 2.8240704691025098e+23,
+      "net_flux_Mx": -5.648789801050307e+19,
+      "net_over_unsigned": -0.00020002297615631006
+     }
+    }
+   }
+  },
+  {
+   "key": "ai_2019-07-02_hmi",
+   "map_type": "HMI_polfil",
+   "date": "2019-07-02T12:04:00",
+   "frame": "carrington",
+   "custom": null,
+   "effective_date": "2019-07-02 12:04:00",
+   "rotation_angle": null,
+   "local_file": "hmi.Synoptic_Mr_polfil.2219.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\ai_2019-07-02_hmi\\map_hmi_polfil_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\ai_2019-07-02_hmi\\ai_2019-07-02_hmi.png",
+   "seconds": 16.4,
+   "raw_shape": [
+    1440,
+    3600
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 788.0,
+      "unsigned_flux_Mx": 2.7166040312069147e+23,
+      "net_flux_Mx": 7.267598532548885e+20,
+      "net_over_unsigned": 0.002675251324470753
+     },
+     "remapped": {
+      "peak_G": 375.67773803692376,
+      "unsigned_flux_Mx": 2.2496139675708983e+23,
+      "net_flux_Mx": 7.267598530504487e+20,
+      "net_over_unsigned": 0.0032305980649435326
+     },
+     "processed": {
+      "peak_G": 18.60443832233351,
+      "unsigned_flux_Mx": 6.7441991285896276e+22,
+      "net_flux_Mx": -10746925.349636171,
+      "net_over_unsigned": -1.5935065297936434e-16
+     },
+     "mesh_faces": {
+      "peak_G": 17.348707840649503,
+      "unsigned_flux_Mx": 6.6426823117923875e+22,
+      "net_flux_Mx": 4.708902121804092e+18,
+      "net_over_unsigned": 7.088856429946436e-05
+     }
+    }
+   }
+  },
+  {
+   "key": "ai_2019-07-02_ai",
+   "map_type": "custom",
+   "date": "2019-07-02T12:04:00",
+   "frame": "carrington",
+   "custom": "C:\\Users\\luisl\\Documents\\Travail\\COCONUT\\AI_magnetogram\\aisyn190702t1204c2219_260.fits",
+   "effective_date": "2019-07-02 12:04:00",
+   "rotation_angle": null,
+   "local_file": "aisyn190702t1204c2219_260.fits",
+   "dat": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\ai_2019-07-02_ai\\map_custom_GSD.dat",
+   "figure": "C:\\Users\\luisl\\Documents\\Travail\\coconut-tools\\tests\\_outputs\\grid_scaled_surface_diffusion\\campaign\\ai_2019-07-02_ai\\ai_2019-07-02_ai.png",
+   "seconds": 13.2,
+   "raw_shape": [
+    180,
+    360
+   ],
+   "gsd_info": {
+    "factor": 0.5,
+    "res_deg": 0.5,
+    "nu_mode": "mesh",
+    "H_mesh_deg": 2.0069436496499997,
+    "H_deg": 2.0069436496499997,
+    "nu": 0.0012269449926146428,
+    "l_1_over_e": 28.05315155238728,
+    "n_nodes": 10242,
+    "n_faces": 20480,
+    "fluxes": {
+     "raw": {
+      "peak_G": 92.40521240234375,
+      "unsigned_flux_Mx": 9.976696759615181e+22,
+      "net_flux_Mx": -1.8083987620588324e+21,
+      "net_over_unsigned": -0.01812622760450209
+     },
+     "remapped": {
+      "peak_G": 89.98200318725259,
+      "unsigned_flux_Mx": 9.809694694081248e+22,
+      "net_flux_Mx": -1.8083987620588274e+21,
+      "net_over_unsigned": -0.018434811871871386
+     },
+     "processed": {
+      "peak_G": 17.097538614305716,
+      "unsigned_flux_Mx": 6.204422897819409e+22,
+      "net_flux_Mx": -2149385.069927234,
+      "net_over_unsigned": -3.4642787980855586e-17
+     },
+     "mesh_faces": {
+      "peak_G": 15.946374838181972,
+      "unsigned_flux_Mx": 6.122945940394639e+22,
+      "net_flux_Mx": 3.279614184053588e+18,
+      "net_over_unsigned": 5.35626839756519e-05
+     }
+    }
+   }
+  }
+ ],
+ "failures": [],
+ "frame_consistency": [
+  {
+   "date": "2012-11-13T12:00:00",
+   "rotation_angle": 246.06017141283186,
+   "rms_rel_shifted": 0.0009257904319670586,
+   "rms_rel_unshifted": 1.4406027392988905,
+   "max_abs_shifted_G": 0.1302084999398403
+  },
+  {
+   "date": "2015-03-20T12:00:00",
+   "rotation_angle": 97.97037696123809,
+   "rms_rel_shifted": 0.0003909386154176125,
+   "rms_rel_unshifted": 1.394217916895104,
+   "max_abs_shifted_G": 0.0861229927299263
+  },
+  {
+   "date": "2019-07-02T12:00:00",
+   "rotation_angle": 319.83581907991265,
+   "rms_rel_shifted": 0.0036259096437560494,
+   "rms_rel_unshifted": 0.9127142488190897,
+   "max_abs_shifted_G": 0.10195578790165882
+  },
+  {
+   "date": "2024-05-10T12:00:00",
+   "rotation_angle": 306.97086254281794,
+   "rms_rel_shifted": 0.0003414040914085352,
+   "rms_rel_unshifted": 1.3947606096389369,
+   "max_abs_shifted_G": 0.076949764708516
+  },
+  {
+   "date": "2026-09-01T00:00:00",
+   "rotation_angle": 330.42967218556765,
+   "rms_rel_shifted": 0.0010749616580586297,
+   "rms_rel_unshifted": 1.48190412672323,
+   "max_abs_shifted_G": 0.13414149991371005
+  }
+ ],
+ "ai_vs_hmi": [
+  {
+   "date": "2012-11-13T12:04:00",
+   "node_correlation": 0.8393136376272703
+  },
+  {
+   "date": "2015-03-20T11:54:00",
+   "node_correlation": 0.7875554891538145
+  },
+  {
+   "date": "2019-07-02T12:04:00",
+   "node_correlation": 0.9354679620796091
+  }
+ ]
+}

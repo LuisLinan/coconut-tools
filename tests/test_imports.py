@@ -15,9 +15,11 @@ def test_magnetogram_root_contains_only_public_launch_modules():
     root_modules = {path.name for path in package_dir.glob("*.py")}
 
     assert root_modules == {
+        "GSD_filter.py",
         "NLD_implicit_method.py",
         "Yaroslavsky_filter.py",
         "__init__.py",
         "gaussian_smoothing.py",
+        "grid_scaled_surface_diffusion.py",
         "sph_filtering.py",
     }
